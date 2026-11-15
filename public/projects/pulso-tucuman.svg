@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Pulso Tucumán</title>
+  <desc id="desc">Miniatura con un tablero de clima y radar satelital sobre Tucumán.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071b35"/><stop offset="1" stop-color="#102f4b"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+  <circle cx="990" cy="125" r="190" fill="#1d4ed8" opacity=".18"/>
+  <circle cx="1040" cy="160" r="110" fill="#22d3ee" opacity=".11"/>
+  <text x="78" y="112" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="42" font-weight="700">Pulso Tucumán</text>
+  <text x="80" y="151" fill="#93c5fd" font-family="Arial,sans-serif" font-size="20">Clima · Radar satelital · Ciencia abierta</text>
+  <rect x="78" y="202" width="1044" height="360" rx="20" fill="#0b2742" stroke="#275374" stroke-width="2"/>
+  <rect x="112" y="238" width="430" height="270" rx="14" fill="#103b5a"/>
+  <path d="M145 443 C195 405 220 449 267 395 S350 418 394 342 S470 373 510 300" fill="none" stroke="url(#pulse)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M145 462 C205 440 252 476 300 430 S390 455 440 396 S481 411 510 380" fill="none" stroke="#fbbf24" stroke-width="4" opacity=".85"/>
+  <line x1="145" y1="478" x2="510" y2="478" stroke="#5b7890"/><line x1="145" y1="270" x2="145" y2="478" stroke="#5b7890"/>
+  <text x="145" y="288" fill="#bae6fd" font-family="Arial,sans-serif" font-size="18">Anomalía meteorológica</text>
+  <rect x="580" y="238" width="504" height="270" rx="14" fill="#123b4e"/>
+  <path d="M616 285 L672 268 L722 302 L778 277 L830 309 L891 282 L955 316 L1036 291 L1052 459 L606 459 Z" fill="#145d67" opacity=".7"/>
+  <path d="M625 421 C680 355 738 395 778 346 S860 375 912 331 S1000 370 1050 326" fill="none" stroke="#67e8f9" stroke-width="7"/>
+  <circle cx="778" cy="346" r="10" fill="#fbbf24"/><circle cx="912" cy="331" r="10" fill="#fbbf24"/>
+  <text x="616" y="288" fill="#cffafe" font-family="Arial,sans-serif" font-size="18">Cambios observados por radar</text>
+  <text x="80" y="620" fill="#7dd3fc" font-family="Arial,sans-serif" font-size="18">NASA Space Apps Challenge · Tucumán, Argentina</text>
+</svg>
