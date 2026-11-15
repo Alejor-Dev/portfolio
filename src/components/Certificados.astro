@@ -1,157 +1,39 @@
+---
+const CERTIFICATES = [
+  ["GitHub", "Desafío Latam", "Repositorios, control de versiones, GitHub Pages y trabajo colaborativo con Git.", "/images/certificados/desafio-latam.png", "Logo de Desafío Latam", "https://cursos.desafiolatam.com/certificates/2bzutwrvbv"],
+  ["Introducción a la Programación Web", "Desafío Latam", "HTML, CSS, Flexbox, Bootstrap, Git y publicación de proyectos web.", "/images/certificados/desafio-latam.png", "Logo de Desafío Latam", "https://cursos.desafiolatam.com/certificates/sz61enwcrg"],
+  ["SQL Interactivo", "Tutoriales Interactivos", "Bases de datos, consultas, relaciones, uniones, agregaciones y restricciones de integridad.", "/images/certificados/tutoriales-interactivos.png", "Logo de Tutoriales Interactivos", "https://www.tutorialesinteractivos.com/certificados/a5b3f840-934b-46cf-b210-e00d8b3b875e"],
+  ["Ciberseguridad", "Cisco Networking Academy", "Amenazas cibernéticas, vulnerabilidades, detección y defensa.", "/images/certificados/cisco.svg", "Logo de Cisco Networking Academy", "https://www.credly.com/badges/41aafd94-7623-4b21-b94e-c5436b50cfae/public_url"],
+  ["English for IT", "Cisco Networking Academy", "Inglés técnico aplicado a seguridad, soporte, redes y software.", "/images/certificados/cisco.svg", "Logo de Cisco Networking Academy", "https://www.credly.com/badges/964b77c8-142b-467b-87a5-0eed7084f6cd/public_url"],
+  ["Marketing Digital", "Santander Open Academy", "Estrategias de marketing digital, campañas, análisis y posicionamiento web.", "/images/certificados/santander.png", "Logo de Santander Open Academy", null],
+  ["Inteligencia Artificial y Productividad", "Google", "Herramientas y conceptos de IA aplicados a automatización y productividad.", "/images/certificados/google.svg", "Logo de Google", null],
+  ["Fundamentos de Power BI", "Santander Open Academy", "Visualización de datos de negocio y creación de dashboards interactivos.", "/images/certificados/santander.png", "Logo de Santander Open Academy", null],
+  ["SEO y Content Marketing", "Santander Open Academy", "Posicionamiento SEO, contenidos y arquitecturas web para buscadores.", "/images/certificados/santander.png", "Logo de Santander Open Academy", null],
+  ["AI Automation", "Udemy", "Inteligencia artificial y herramientas de automatización mediante agentes lógicos.", "/images/certificados/udemy.svg", "Logo de Udemy", null],
+  ["AI Automation Engineer", "Udemy", "Sistemas inteligentes y flujos automatizados con IA generativa.", "/images/certificados/udemy.svg", "Logo de Udemy", null],
+  ["Power BI intermedio", "Santander Open Academy", "Informes, modelización con DAX y Power Query.", "/images/certificados/santander.png", "Logo de Santander Open Academy", null],
+  ["Claude Code in Action", "Anthropic", "Prompts e implementación de Claude para orquestación y generación de código.", "/images/certificados/anthropic.png", "Logo de Anthropic", null],
+  ["Google IA Profesional", "Google", "Fundamentos de IA, deep learning y aplicaciones en distintas industrias.", "/images/certificados/google.svg", "Logo de Google", null],
+  ["Python + Agentes", "Microsoft", "Automatización con Python y componentes modernos de agentes.", "/images/certificados/microsoft.png", "Logo de Microsoft", null],
+];
+---
+
 <div class="container mx-auto grid gap-6 px-4 py-6 md:grid-cols-2">
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/desafio-latam.png" class="w-48 h-20 sm:mr-20 mb-4 sm:mb-0" alt="Logo Desafio Latam"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">GitHub</h2>
-            <p class="text-xl mb-2 font-semibold">Curso de Desafio Latam.</p>
-            <p class="leading-relaxed text-base">El curso de GitHub enseñó a crear y gestionar repositorios, controlar versiones y publicar con GitHub Pages, además del trabajo colaborativo con Git.</p>
-            <!-- Enlace original: https://cursos.desafiolatam.com/certificates/2bzutwrvbv -->
-            <a href="https://cursos.desafiolatam.com/certificates/2bzutwrvbv" target="_blank" rel="noopener noreferrer" class="mt-3 text-indigo-400 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">Ver certificado</a>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Introducción a la Programación Web</h2>
-            <p class="text-xl mb-2 font-semibold">Curso de Desafio Latam.</p>
-            <p class="leading-relaxed text-base">El curso proporcionó una introducción a HTML y CSS, enseñando cómo estructurar y estilizar páginas web. Uso de Flexbox y Bootstrap. También se vio Git y GitHub. El control de versiones y la publicación de proyectos.</p>
-            <!-- Enlace original: https://cursos.desafiolatam.com/certificates/sz61enwcrg -->
-            <a href="https://cursos.desafiolatam.com/certificates/sz61enwcrg" target="_blank" rel="noopener noreferrer" class="mt-3 text-indigo-400 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">Ver certificado</a>
-        </div>
-        <img src="/images/certificados/desafio-latam.png" class="w-48 h-20 sm:ml-20 mb-4 sm:mb-0" alt="Desafio Latam Logo"/>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/desafio-latam.png" class="w-48 h-20 sm:mr-20 mb-4 sm:mb-0" alt="Logo Desafio Latam"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">SQL Interactivo</h2>
-            <p class="text-xl mb-2 font-semibold">Curso de Desafio Latam.</p>
-            <p class="leading-relaxed text-base">En el curso de SQL se vieron conceptos básicos como bases de datos, tablas y consultas. Incluye manipulación de datos, consultas, relaciones y uniones, funciones de agregación, subconsultas, manejo de tablas y restricciones para garantizar la integridad de los datos.</p>
-            <!-- Enlace original: https://www.tutorialesinteractivos.com/certificados/a5b3f840-934b-46cf-b210-e00d8b3b875e -->
-            <a href="https://www.tutorialesinteractivos.com/certificados/a5b3f840-934b-46cf-b210-e00d8b3b875e" target="_blank" rel="noopener noreferrer" class="mt-3 text-indigo-400 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">Ver certificado</a>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Ciberseguridad</h2>
-            <p class="text-xl mb-2 font-semibold">Curso de Cisco Networking Academy.</p>
-            <p class="leading-relaxed text-base">El curso proporciona conocimientos básicos sobre ciberseguridad. Aborda las implicaciones globales de las amenazas cibernéticas, la detección y defensa contra vulnerabilidades, y destaca las oportunidades profesionales en el campo de la ciberseguridad.</p>
-            <!-- Enlace original: https://www.credly.com/badges/41aafd94-7623-4b21-b94e-c5436b50cfae/public_url -->
-            <a href="https://www.credly.com/badges/41aafd94-7623-4b21-b94e-c5436b50cfae/public_url" target="_blank" rel="noopener noreferrer" class="mt-3 text-indigo-400 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">Ver certificado</a>
-        </div>
-        <img src="/images/certificados/cisco.svg" class="w-48 h-20 sm:ml-20 mb-4 sm:mb-0" alt="Logo de Cisco Networking Academy"/>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/cisco.svg" class="w-48 h-20 sm:mr-20 mb-4 sm:mb-0" alt="Logo de Cisco Networking Academy"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">English For It</h2>
-            <p class="text-xl mb-2 font-semibold">Curso de Cisco Networking Academy.</p>
-            <p class="leading-relaxed text-base">El curso enseña el uso correcto de conceptos gramaticales complejos y términos relacionados con la seguridad de la información, roles laborales, soporte al cliente, experiencia del usuario, llamadas fraudulentas, y la ingeniería de redes y software.</p>
-            <!-- Enlace original: https://www.credly.com/badges/964b77c8-142b-467b-87a5-0eed7084f6cd/public_url -->
-            <a href="https://www.credly.com/badges/964b77c8-142b-467b-87a5-0eed7084f6cd/public_url" target="_blank" rel="noopener noreferrer" class="mt-3 text-indigo-400 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">Ver certificado</a>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Marketing Digital</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Santander Open Academy.</p>
-            <p class="leading-relaxed text-base">Programa de formación enfocado en estrategias de Marketing Digital, campañas, análisis y posicionamiento web.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-        <img src="/images/certificados/cisco.svg" class="w-48 h-20 object-contain sm:ml-20 mb-4 sm:mb-0" alt="Logo de Cisco Networking Academy"/>
-        <img src="/images/certificados/santander.png" class="w-48 h-20 object-contain sm:ml-20 mb-4 sm:mb-0" alt="Logo Santander"/>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/google.svg" class="w-48 h-20 object-contain sm:mr-20 mb-4 sm:mb-0" alt="Logo Google"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Inteligencia Artificial y Productividad</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Google.</p>
-            <p class="leading-relaxed text-base">Curso orientado al uso de herramientas y conceptos de IA aplicados para la automatización, mejora de procesos de negocio y aumento de la productividad diaria.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Fundamentos de Power BI</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Santander Open Academy.</p>
-            <p class="leading-relaxed text-base">Certificación en las bases teóricas y prácticas para la visualización de datos de negocio y la creación de dashboards interactivos.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-        <img src="/images/certificados/santander.png" class="w-48 h-20 object-contain sm:ml-20 mb-4 sm:mb-0" alt="Logo Santander"/>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/santander.png" class="w-48 h-20 object-contain sm:mr-20 mb-4 sm:mb-0" alt="Logo Santander"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">SEO y Content Marketing</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Santander Open Academy.</p>
-            <p class="leading-relaxed text-base">Formación en estrategias de posicionamiento SEO, optimización de contenidos y creación de arquitecturas web preparadas para buscadores.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">AI Automation</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Udemy.</p>
-            <p class="leading-relaxed text-base">Programa introductorio en el uso de IA y herramientas de automatización de código a través de diferentes agentes logicos.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-        <img src="/images/certificados/udemy.svg" class="w-48 h-20 object-contain sm:ml-20 mb-4 sm:mb-0" alt="Logo Udemy"/>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/udemy.svg" class="w-48 h-20 object-contain sm:mr-20 mb-4 sm:mb-0" alt="Logo Udemy"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">AI Automation Engineer</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Udemy.</p>
-            <p class="leading-relaxed text-base">Certificación orientada al diseño y la implementación de sistemas inteligentes, el desarrollo de flujos automatizados con IA generativa, para solucionar problemas complejos y de optimización.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">POWER BI Intermedio</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Santander Open Academy.</p>
-            <p class="leading-relaxed text-base">Curso sobre habilidades avanzadas en la creación de informes, la modelización de datos estructurada con DAX y el manejo optimizado de Power Query.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-        <img src="/images/certificados/santander.png" class="w-48 h-20 object-contain sm:ml-20 mb-4 sm:mb-0" alt="Logo Santander"/>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <img src="/images/certificados/anthropic.png" class="w-48 h-20 object-contain sm:mr-20 mb-4 sm:mb-0" alt="Logo Anthropic"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Claude Code in Action</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Anthropic.</p>
-            <p class="leading-relaxed text-base">Formación basada en el diseño de prompts eficientes y la implementación experta de los modelos de Claude para la orquestación avanzada y generación automatizada de código.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-    </div>
-
-    <div class="flex h-full flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center sm:flex-row sm:text-left">
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Google IA Profesional</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Google.</p>
-            <p class="leading-relaxed text-base">Programa certificado sobre fundamentos generales de Inteligencia Artificial que abordan los principios del deep learning y la aplicabilidad a diversas industrias para modernizar y construir.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-        <img src="/images/certificados/google.svg" class="w-48 h-20 object-contain sm:ml-20 mb-4 sm:mb-0" alt="Logo Google"/>
-    </div>
-
-    <div class="flex items-center lg:w-3/5 mx-auto border-b pb-10 mb-10 border-gray-800 sm:flex-row flex-col">
-        <img src="/images/certificados/microsoft.png" class="w-48 h-20 object-contain sm:mr-20 mb-4 sm:mb-0" alt="Logo Microsoft"/>
-        <div class="flex-grow sm:text-left text-center mt-6 sm:mt-0">
-            <h2 class="text-white text-2xl mb-2 font-bold">Python + Agentes</h2>
-            <p class="text-xl mb-2 font-semibold">Certificado de Microsoft.</p>
-            <p class="leading-relaxed text-base">Certificación orientada a optimizar flujos automatizados empleando scripts en Python y componentes modernos de agentes, adaptables a necesidades empresariales y cloud.</p>
-            <span class="mt-3 text-sm text-white/60">Certificado disponible bajo solicitud</span>
-        </div>
-    </div>
+  {CERTIFICATES.map(([title, provider, description, logo, alt, link]) => (
+    <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-lg shadow-black/10 transition-colors hover:border-white/20">
+      <div class="flex min-h-24 items-center justify-center rounded-xl bg-white/[0.04] p-4">
+        <img src={logo} width="192" height="80" loading="lazy" decoding="async" class="h-20 w-48 object-contain" alt={alt} />
+      </div>
+      <div class="mt-5 flex flex-1 flex-col">
+        <p class="text-sm font-medium uppercase tracking-wide text-indigo-300">{provider}</p>
+        <h2 class="mt-1 text-2xl font-bold text-white">{title}</h2>
+        <p class="mt-3 flex-1 leading-relaxed text-white/75">{description}</p>
+        {link ? (
+          <a href={link} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex w-fit items-center rounded-lg border border-indigo-400/50 px-4 py-2 text-indigo-300 transition hover:bg-indigo-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300">Ver certificado <span aria-hidden="true" class="ml-2">↗</span></a>
+        ) : (
+          <span class="mt-5 text-sm text-white/50">Certificado disponible bajo solicitud</span>
+        )}
+      </div>
+    </article>
+  ))}
 </div>
