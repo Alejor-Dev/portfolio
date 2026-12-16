@@ -374,23 +374,6 @@ form.onsubmit = async (e) => {
     button.disabled = false;
   }
 };
-get("launch").onclick = async () => {
-  const button = get<HTMLButtonElement>("launch");
-  button.disabled = true;
-  button.textContent = t("Cargando…", "Loading…");
-  try {
-    const { launch } = await import("./lab");
-    launch(get("lab"), still);
-    button.hidden = true;
-  } catch {
-    button.textContent = t(
-      "WebGL no disponible. Reintentar",
-      "WebGL unavailable. Retry",
-    );
-    button.disabled = false;
-  }
-};
-
 // Match a question against rendered content without sending visitor data to a server.
 const ask = get<HTMLFormElement>("ask");
 const answers = get("answers");

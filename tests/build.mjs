@@ -24,6 +24,8 @@ function verify(route, lang, visited = new Set()) {
   if (route === "/" || route === "/en/") {
     assert.doesNotMatch(html, /repo-count|follower-count|Repos públicos|Public repos|Seguidores|Followers/i);
     for (const id of [
+      "labs", "bench", "expand", "particles", "shape", "rate", "density", "zoom",
+      "numbers", "method", "tempo", "code", "live",
       "sobre_mi",
       "terminal",
       "command",
@@ -43,6 +45,8 @@ function verify(route, lang, visited = new Set()) {
       assert.ok(html.includes('aria-controls="page-' + i + '"'));
       assert.ok(html.includes('aria-labelledby="file-' + i + '"'));
     }
+    assert.equal(html.match(/data-mode="[012]"/g)?.length, 3);
+    assert.match(html, /<iframe[^>]*id="live"[^>]*sandbox(?:=""|\s|>)/);
     const tools = [...html.matchAll(/data-tool="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(tools.length, 50);
     assert.equal(html.match(/data-tool="[^"]+" aria-label="[^"]+"/g)?.length, tools.length);

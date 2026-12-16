@@ -1,4 +1,5 @@
 ---
+import Labs from "./Labs.astro";
 import Technologies from "./Technologies.astro";
 import Layout from "../layouts/Layout.astro";
 import About from "./About.astro";
@@ -11,10 +12,6 @@ import {
   CodeXml,
   Pause,
   Play,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  ChevronDown,
   ArrowUpRight,
   ArrowRight,
   MapPin,
@@ -25,7 +22,6 @@ import {
   Github,
   Linkedin,
   X,
-  Box,
   Send,
 } from "lucide-astro";
 interface Props {
@@ -190,53 +186,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
     <Guide en={en} />
     <Technologies en={en} />
     <Education en={en} role={role} />
-    <section id="labs" class="split">
-      <div>
-        <small>05 / PLAYGROUND</small>
-        <h2>Alejo Labs</h2>
-        <p>
-          {t(
-            "Explorá una red en 3D. Arrastrá para girarla o usá las flechas del teclado.",
-            "Explore a 3D network. Drag or use the arrow keys to rotate.",
-          )}
-        </p>
-        <button class="btn" id="launch">
-          <Box aria-hidden="true" size={18} />
-          {t("Iniciar simulación", "Launch simulation")}
-        </button>
-      </div>
-      <div>
-        <div class="panel" id="lab">
-          <Box aria-hidden="true" size={84} />
-        </div>
-        <div class="row" id="rotate" hidden>
-          <button
-            aria-label={t("Girar a la izquierda", "Rotate left")}
-            data-direction="ArrowLeft"
-          >
-            <ChevronLeft aria-hidden="true" />
-          </button>
-          <button
-            aria-label={t("Girar hacia arriba", "Rotate up")}
-            data-direction="ArrowUp"
-          >
-            <ChevronUp aria-hidden="true" />
-          </button>
-          <button
-            aria-label={t("Girar hacia abajo", "Rotate down")}
-            data-direction="ArrowDown"
-          >
-            <ChevronDown aria-hidden="true" />
-          </button>
-          <button
-            aria-label={t("Girar a la derecha", "Rotate right")}
-            data-direction="ArrowRight"
-          >
-            <ChevronRight aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </section>
+    <Labs en={en} />
     <section id="contacto" class="split">
       <div>
         <small>06 / CONTACT</small>

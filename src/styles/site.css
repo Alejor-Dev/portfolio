@@ -290,14 +290,6 @@ select {
   border-radius: 18px;
   color: inherit;
 }
-#lab {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16/9;
-  background: radial-gradient(ellipse at center, #3a2781, #081633);
-  color: var(--cyan);
-  overflow: hidden;
-}
 .pad {
   padding: 23px;
 }
@@ -355,12 +347,6 @@ summary img {
 }
 details[open] summary {
   margin-bottom: 14px;
-}
-#lab canvas {
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: grab;
 }
 #message label,
 #message input,

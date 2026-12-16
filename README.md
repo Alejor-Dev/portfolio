@@ -1,6 +1,6 @@
-# Alejor-Dev · Portfolio 2.6
+# Alejor-Dev · Portfolio 2.7
 
-La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada carga una laptop de Three.js con editor animado y partículas. Conserva la ilustración SVG si falta WebGL o se solicita movimiento reducido o ahorro de datos. El laboratorio comparte Three.js y carga su simulación bajo demanda.
+La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada carga una laptop de Three.js con editor animado y partículas. Conserva la ilustración SVG si falta WebGL o se solicita movimiento reducido o ahorro de datos. El laboratorio se carga al acercarse a la sección y proyecta las partículas 3D sobre Canvas 2D sin depender de WebGL.
 
 ## Desarrollo
 
@@ -42,3 +42,11 @@ El panel tiene tres pestañas. Usá las flechas, Inicio y Fin para cambiar de pe
 - ↑ y ↓ recorren hasta 50 entradas en memoria. El historial se descarta al recargar. Los comandos se procesan en el navegador, sin ejecutar código del visitante.
 - `matrix` activa y desactiva la lluvia de caracteres. Con movimiento reducido, la salida inicial y el fondo se muestran estáticos.
 - `stats` muestra solo la actividad reciente de GitHub. El indicador muestra el evento de desarrollo más reciente que se encuentre entre los últimos 30 eventos públicos de la cuenta en sus propios repositorios. Si la API falla, se mantiene el enlace al perfil.
+
+## Laboratorio 2.7
+
+- En 3D, arrastrá o usá las flechas para rotar el nudo, la galaxia y la esfera. Podés cambiar la velocidad, la cantidad de partículas, el zoom y la paleta. La animación se detiene fuera de pantalla y arranca pausada con movimiento reducido.
+- En Algoritmos, cambiá entre burbuja, selección e inserción para comparar el mismo conjunto inicial. Las barras naranjas indican comparaciones y las celestes, intercambios. Podés avanzar y retroceder un paso, reproducir o mezclar los valores.
+- El editor muestra HTML básico y CSS local en un iframe aislado. Descarta scripts, formularios y recursos externos. Al recargar se pierde la edición.
+- El botón de expansión solicita pantalla completa o usa un diálogo si el navegador no la permite. Para salir, volvé a pulsarlo o usá Escape.
+- Para verificar los algoritmos con Node 22.6 o posterior, ejecutá `node --experimental-strip-types tests/lab.mjs`.

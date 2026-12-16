@@ -1,0 +1,218 @@
+---
+import {
+  Orbit,
+  ChartColumn,
+  CodeXml,
+  Maximize,
+  Minimize,
+  RotateCcw,
+  StepForward,
+  StepBack,
+  Shuffle,
+} from "lucide-astro";
+import "../styles/lab.css";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (a: string, b: string) => (en ? b : a);
+const modes = [
+  [Orbit, "3D"],
+  [ChartColumn, t("Algoritmos", "Algorithms")],
+  [CodeXml, t("Editor", "Editor")],
+] as const;
+const ranges = [
+  ["rate", t("Velocidad", "Speed"), 1, 30, 10],
+  ["density", t("Partículas", "Particles"), 500, 8500, 4500],
+  ["zoom", "Zoom", 50, 160, 100],
+] as const;
+---
+
+<section id="labs">
+  <small>05 / PLAYGROUND</small>
+  <h2>Alejo Labs</h2>
+  <div id="bench" class="panel">
+    <div class="lab-top">
+      <div role="group" aria-label={t("Experimento", "Experiment")}>
+        {modes.map(([Icon, name], i) => (
+          <button
+            data-mode={i}
+            aria-pressed={String(i === 0) as "true" | "false"}
+          >
+            <Icon size={17} aria-hidden="true" />
+            {name}
+          </button>
+        ))}
+      </div>
+      <button
+        id="expand"
+        aria-label={t("Pantalla completa", "Full screen")}
+        data-close={t("Salir de pantalla completa", "Exit full screen")}
+      >
+        <Maximize size={18} />
+        <Minimize size={18} />
+      </button>
+    </div>
+    <div class="lab-pane">
+      <div class="lab-display">
+        <canvas
+          id="particles"
+          tabindex="0"
+          aria-label={t(
+            "Escena 3D. Girá con las flechas o arrastrá.",
+            "3D scene. Drag or use arrow keys to rotate.",
+          )}
+        ></canvas>
+        <div class="lab-hud">
+          <i></i>
+          <span id="scene-name"></span>
+        </div>
+        <div class="lab-hint">
+          {t(
+            "Arrastrá o usá las flechas para girar",
+            "Drag or use arrow keys to rotate",
+          )}
+        </div>
+      </div>
+      <div class="lab-side">
+        <label>
+          {t("Escena", "Scene")}
+          <select id="shape">
+            <option>{t("Nudo orbital", "Orbital knot")}</option>
+            <option>{t("Galaxia espiral", "Spiral galaxy")}</option>
+            <option>{t("Esfera pulsante", "Pulsing sphere")}</option>
+          </select>
+        </label>
+        {ranges.map(([id, name, min, max, value]) => (
+          <label>
+            {name}
+            <output for={id}></output>
+            <input
+              id={id}
+              type="range"
+              min={min}
+              max={max}
+              value={value}
+              step={id === "density" ? 500 : 1}
+            />
+          </label>
+        ))}
+        <div
+          class="lab-colors"
+          role="group"
+          aria-label={t("Paleta", "Palette")}
+        >
+          {[
+            ["#52eeff", "#ad70ff", t("Aurora", "Aurora")],
+            ["#ffc269", "#ff548f", t("Ocaso", "Sunset")],
+            ["#88ffae", "#16befe", t("Océano", "Ocean")],
+            ["#ff93dc", "#964aff", "Neon"],
+          ].map(([a, b, name], i) => (
+            <button
+              data-a={a}
+              data-b={b}
+              aria-label={name}
+              aria-pressed={i === 0 ? "true" : "false"}
+              style={"--a:" + a + ";--b:" + b}
+            ></button>
+          ))}
+        </div>
+        <div class="lab-actions">
+          <button class="primary" id="spin">
+            {t("Iniciar", "Start")}
+          </button>
+          <button
+            id="restore"
+            aria-label={t("Restablecer escena", "Reset scene")}
+          >
+            <RotateCcw size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="lab-pane" hidden>
+      <div class="lab-display sort-view">
+        <div id="numbers"></div>
+        <div id="sort-state" role="status"></div>
+      </div>
+      <div class="lab-side">
+        <label>
+          {t("Algoritmo", "Algorithm")}
+          <select id="method">
+            <option value="bubble">{t("Burbuja", "Bubble sort")}</option>
+            <option value="selection">
+              {t("Selección", "Selection sort")}
+            </option>
+            <option value="insertion">
+              {t("Inserción", "Insertion sort")}
+            </option>
+          </select>
+        </label>
+        <p id="strategy"></p>
+        <div id="metrics"></div>
+        <label>
+          {t("Velocidad", "Speed")}
+          <output for="tempo"></output>
+          <input id="tempo" type="range" min="1" max="20" value="6" />
+        </label>
+        <div class="lab-actions">
+          <button id="back" aria-label={t("Paso anterior", "Previous step")}>
+            <StepBack size={17} />
+          </button>
+          <button id="run" class="primary"></button>
+          <button id="step" aria-label={t("Paso siguiente", "Next step")}>
+            <StepForward size={17} />
+          </button>
+          <button id="mix" aria-label={t("Mezclar", "Shuffle")}>
+            <Shuffle size={17} />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="lab-pane lab-edit" hidden>
+      <div class="lab-side">
+        <div class="lab-actions">
+          <label for="code">HTML + CSS</label>
+          <button id="example">
+            <RotateCcw size={16} />
+            {t("Restaurar", "Restore")}
+          </button>
+        </div>
+        <textarea
+          id="code"
+          maxlength="12000"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+        <p>
+          {t(
+            "Probá cambiar el texto, los colores o el borde. Solo HTML y CSS locales.",
+            "Try changing the text, colors or border. Local HTML and CSS only.",
+          )}
+        </p>
+      </div>
+      <div class="lab-display">
+        <iframe
+          id="live"
+          title={t("Resultado en vivo", "Live result")}
+          sandbox=""
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+  <dialog id="lab-dialog" aria-label="Alejo Labs"></dialog>
+</section>
+<script>
+  const labs = document.getElementById("labs")!;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        import("../scripts/lab").then(({ setupLab }) => setupLab());
+      }
+    },
+    { rootMargin: "600px" },
+  );
+  observer.observe(labs);
+</script>
