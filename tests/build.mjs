@@ -22,6 +22,26 @@ function verify(route, lang, visited = new Set()) {
     }
   }
   if (route === "/" || route === "/en/") {
+    for (const id of [
+      "sobre_mi",
+      "terminal",
+      "command",
+      "log",
+      "rain",
+      "activity",
+      "reboot",
+      "studio-motion",
+    ]) {
+      assert.equal(
+        html.split('id="' + id + '"').length - 1,
+        1,
+        id + " on " + route,
+      );
+    }
+    for (let i = 0; i < 3; i++) {
+      assert.ok(html.includes('aria-controls="page-' + i + '"'));
+      assert.ok(html.includes('aria-labelledby="file-' + i + '"'));
+    }
     const cards = html.match(/data-tags=/g)?.length ?? 0;
     assert.ok(cards >= 15);
     const stories = [...html.matchAll(/data-steps="([^"]+)"/g)];

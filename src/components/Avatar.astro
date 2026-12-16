@@ -1,0 +1,175 @@
+<svg class="avatar" viewBox="0 0 320 254" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id="shell" x1="0" x2=".7" y2="1">
+      <stop stop-color="#ddfcff" />
+      <stop offset=".25" stop-color="#7dd4ff" />
+      <stop offset=".55" stop-color="#5369d7" />
+      <stop offset=".88" stop-color="#252661" />
+      <stop offset="1" stop-color="#945ffa" />
+    </linearGradient>
+    <linearGradient id="glass24" x1="0" x2=".8" y2="1">
+      <stop stop-color="#27568b" />
+      <stop offset=".3" stop-color="#0e214d" />
+      <stop offset=".8" stop-color="#060a22" />
+      <stop offset="1" stop-color="#322274" />
+    </linearGradient>
+    <linearGradient id="beam24" x2="0" y2="1">
+      <stop stop-color="#49dafa" stop-opacity="0" />
+      <stop offset="1" stop-color="#43ceff" stop-opacity=".23" />
+    </linearGradient>
+    <pattern id="lines24" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2" stroke="#b7eaff" opacity=".25" />
+    </pattern>
+  </defs>
+  <g stroke="currentColor" opacity=".32">
+    <circle cx="160" cy="114" r="103" stroke-dasharray="2 8" />
+    <circle cx="160" cy="114" r="94" stroke-dasharray="73 35 9 14" />
+    <path d="M15 105h44M261 105h44M32 132h19l17 17h12M244 57h21l17-17h15" />
+  </g>
+  {[0, 1, 2].map((i) => (
+    <g
+      transform={"translate(160 " + (204 - i * 16) + ")"}
+      stroke={["#ab5dff", "#687aff", "#59edff"][i]}
+      class="base24"
+    >
+      <path d="M-99 0v7L0 44 99 7V0" fill="#171954" />
+      <path
+        d="M-99 0L0-37 99 0 0 37Z"
+        fill="url(#glass24)"
+        stroke-width="1.7"
+      />
+      <path d="M-84 0L0-31 84 0 0 31Z" opacity=".5" />
+      <path d="M49 22l31-12" stroke-width="2.5" stroke-dasharray="3 3" />
+    </g>
+  ))}
+  <path d="M82 99l28 76q50 24 100 0l28-76Z" fill="url(#beam24)" />
+  <ellipse
+    cx="160"
+    cy="172"
+    rx="50"
+    ry="11"
+    stroke="currentColor"
+    opacity=".7"
+  />
+  <g class="bot24" stroke-linejoin="round">
+    <g stroke="#84deff" stroke-width="1.7" fill="url(#shell)">
+      <path d="M92 83L87 24Q86 16 93 20L141 53M228 83L233 24Q234 16 227 20L179 53" />
+      <path
+        d="M98 65L96 32 125 53M222 65L224 32 195 53"
+        fill="#0a1b50"
+        stroke="#37fbff"
+      />
+      <rect x="75" y="77" width="170" height="46" rx="16" />
+      <rect x="85" y="44" width="150" height="110" rx="49" />
+      <path
+        d="M99 67Q104 55 128 54H192Q216 55 221 67"
+        stroke="#edffff"
+        opacity=".75"
+      />
+      <rect
+        x="94"
+        y="61"
+        width="132"
+        height="81"
+        rx="34"
+        fill="url(#glass24)"
+        stroke="#091640"
+      />
+      <rect
+        x="97"
+        y="64"
+        width="126"
+        height="75"
+        rx="31"
+        stroke="#48e7ff"
+        stroke-width="1"
+        fill="url(#lines24)"
+      />
+    </g>
+    <g
+      class="eyes24"
+      stroke="currentColor"
+      stroke-width="6"
+      stroke-linecap="round"
+    >
+      <path d="M137 88l-15 12 15 12M183 88l15 12-15 12M166 83l-12 34" />
+    </g>
+    <path
+      d="M105 111l-1-17q0-22 25-23h42"
+      stroke="#e3ffff"
+      opacity=".42"
+      stroke-width="2"
+    />
+    <path
+      d="M80 90v18M240 90v18"
+      stroke="currentColor"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+  </g>
+  <g class="ring24" transform="rotate(-15 160 110)">
+    <ellipse
+      cx="160"
+      cy="110"
+      rx="137"
+      ry="39"
+      stroke="#9782ff"
+      opacity=".46"
+      stroke-dasharray="305 150 6 70"
+    />
+    <circle cx="27" cy="120" r="3.5" fill="white" />
+    <circle cx="289" cy="97" r="3" fill="currentColor" />
+  </g>
+</svg>
+<style>
+  .avatar {
+    width: min(100%, 300px);
+    margin: auto;
+    display: block;
+    color: var(--accent);
+  }
+  .base24 {
+    filter: drop-shadow(0 2px 5px #5764ff88);
+  }
+  .bot24 {
+    animation: hover24 4.8s ease-in-out infinite;
+    filter: drop-shadow(0 5px 12px #4c70ff80);
+  }
+  .eyes24,
+  .ring24 {
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  .eyes24 {
+    transform-origin: 160px 100px;
+    animation: blink24 6.4s ease-in-out infinite;
+  }
+  .ring24 {
+    transform-origin: 160px 110px;
+    animation: orbit24 8s ease-in-out infinite;
+  }
+  @keyframes hover24 {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes blink24 {
+    0%,
+    43%,
+    48%,
+    100% {
+      transform: scaleY(1);
+    }
+    45% {
+      transform: scaleY(0.08);
+    }
+  }
+  @keyframes orbit24 {
+    0%,
+    100% {
+      transform: rotate(-16deg);
+    }
+    50% {
+      transform: rotate(-4deg);
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import About from "./About.astro";
 import Gallery from "./Gallery.astro";
 import Device from "./Device.astro";
 import Guide from "./Guide.astro";
@@ -25,7 +26,6 @@ import {
   X,
   Box,
   Send,
-  Terminal,
 } from "lucide-astro";
 interface Props {
   en: boolean;
@@ -81,18 +81,6 @@ const skills = [
     "Vercel",
     "Notion",
   ],
-];
-const commands = [
-  "help",
-  "about",
-  "skills",
-  "projects",
-  "education",
-  "contact",
-  "github",
-  "cv",
-  "clear",
-  "matrix",
 ];
 const contact = t("Contacto", "Contact");
 const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
@@ -232,58 +220,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         {t("Ver los 15 proyectos", "View all 15 projects")}
       </button>
     </section>
-    <section id="sobre_mi" class="split">
-      <div>
-        <small>02 / WHOAMI</small>
-        <h2>{t("Sobre mí", "About me")}</h2>
-        <p id="bio">
-          {t(
-            "Soy Alejo, ingeniero en Informática de Tucumán. Me gusta trabajar en ambos lados de una aplicación, desde el diseño de la API hasta lo que ve la persona que la usa.",
-            "I’m Alejo, a computer engineer from Tucumán. I enjoy working on both sides of an application, from API design to the interface people use.",
-          )}
-        </p>
-        <p>
-          {t(
-            "En mis proyectos exploro cómo conectar agentes de IA con herramientas y datos. En mi tiempo libre desarrollo videojuegos con Unity y Godot.",
-            "My projects explore how AI agents connect to tools and data. In my spare time I explore game development with Unity and Godot.",
-          )}
-        </p>
-        <a class="row accent" href="#contacto">
-          {t("Hablemos", "Get in touch")}{" "}
-          <ArrowUpRight aria-hidden="true" size={18} />
-        </a>
-      </div>
-      <div class="panel console">
-        <div class="bar row">
-          <Terminal aria-hidden="true" size={18} />
-          alejo@portfolio ~
-        </div>
-        <pre
-          id="log"
-          aria-live="polite"
-        >$ whoami<br/>Alejo Rodríguez · {role}<br/><br/>$ help<br/>{commands.join('  ')}</pre>
-        <form id="terminal">
-          <label class="row">
-            ${" "}
-            <input
-              name="command"
-              aria-label={t("Comando", "Command")}
-              autocomplete="off"
-              maxlength="60"
-              placeholder="help"
-            />
-          </label>
-          <button aria-label="Enter">
-            <ArrowRight aria-hidden="true" size={18} />
-          </button>
-        </form>
-        <div class="row">
-          {commands.slice(1, 6).map((c) => (
-            <button data-run={c}>{c}</button>
-          ))}
-        </div>
-      </div>
-    </section>
+    <About en={en} />
     <Guide en={en} />
     <section id="tecnologias">
       <small>03 / STACK</small>
@@ -303,11 +240,6 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
             </div>
           </div>
         ))}
-      </div>
-      <div class="row activity">
-        <Github aria-hidden="true" />
-        <a href={github}>@Alejor-Dev ↗</a>
-        <span id="activity"></span>
       </div>
     </section>
     <section id="certificados">

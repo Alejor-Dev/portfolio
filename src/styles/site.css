@@ -46,7 +46,6 @@ nav,
 .btn,
 .field,
 .heading,
-#terminal,
 summary {
   display: flex;
   align-items: center;
@@ -86,7 +85,6 @@ header {
 small,
 .type span:first-child,
 .type b,
-.console,
 #results a:hover {
   color: var(--cyan);
 }
@@ -171,9 +169,7 @@ kbd {
 .status,
 small,
 .type,
-.console,
 .skills .row,
-.activity,
 footer {
   font: 13px/1.6 var(--mono);
 }
@@ -313,7 +309,6 @@ select {
   padding: 23px;
 }
 .skills .row > *,
-[data-run],
 #copy {
   font-size: 12px;
   background: #142544;
@@ -339,29 +334,6 @@ select {
 .split > * {
   min-width: 0;
 }
-.console {
-  background: #060d1d;
-  font-size: 14px;
-  overflow: hidden;
-  box-shadow: 0 14px 65px #442bb327;
-}
-.console > * {
-  padding: 14px 21px;
-}
-.bar {
-  background: #111b35;
-  color: #cad9f3;
-}
-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  height: 184px;
-  overflow: auto;
-  color: #b4cdee;
-  font: inherit;
-}
-#terminal label,
-#terminal input,
 #commandSearch {
   flex: 1;
   min-width: 0;
@@ -374,10 +346,6 @@ pre {
 }
 .skills button[data-tech] {
   color: var(--cyan);
-}
-.activity {
-  margin-top: 30px;
-  color: var(--muted);
 }
 .timeline {
   border-left: 1px solid #3d5181;
@@ -480,10 +448,6 @@ dialog::backdrop {
 .case p {
   max-width: 70ch;
 }
-.matrix {
-  --cyan: #6dff93;
-  background: #021309;
-}
 @media (max-width: 1080px) {
   nav {
     display: none;
@@ -569,9 +533,6 @@ dialog::backdrop {
   .actions .btn {
     font-size: 13px;
     padding: 11px;
-  }
-  .console > * {
-    padding: 14px;
   }
   .brand svg {
     margin-right: 6px;
@@ -832,14 +793,12 @@ section > small:before,
 .skills .row {
   gap: 8px;
 }
-.skills button,
-.console button {
+.skills button {
   transition:
     background 0.18s,
     color 0.18s;
 }
-.skills button:hover,
-.console button:hover {
+.skills button:hover {
   background: #274377;
   color: white;
 }
@@ -898,7 +857,6 @@ section > small:before,
   #message input,
   textarea,
   #commandSearch,
-  #terminal input,
   #ask input {
     font-size: 16px;
   }

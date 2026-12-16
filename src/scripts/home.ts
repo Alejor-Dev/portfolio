@@ -1,3 +1,4 @@
+import { setupStudio } from "./studio";
 import { setupGallery } from "./gallery";
 const get = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
@@ -249,59 +250,7 @@ document.addEventListener("keydown", (e) => {
     menu.focus();
   }
 });
-const log = get("log"),
-  help = log.innerText.split("$ help").pop();
-function run(cmd: string) {
-  let out = "";
-  switch (cmd) {
-    case "clear":
-      log.textContent = "";
-      return;
-    case "matrix":
-      document.body.classList.toggle("matrix");
-      out = "01000001 01010010";
-      break;
-    case "about":
-    case "whoami":
-      out = get("bio").innerText;
-      break;
-    case "help":
-      out = help || "";
-      break;
-    case "github":
-      window.open("https://github.com/Alejor-Dev", "_blank", "noopener");
-      break;
-    case "cv":
-      get("cv").click();
-      break;
-    case "projects":
-    case "contact":
-    case "skills":
-    case "education":
-      get(
-        {
-          projects: "proyectos",
-          contact: "contacto",
-          skills: "tecnologias",
-          education: "certificados",
-        }[cmd],
-      ).scrollIntoView();
-      break;
-    default:
-      out = t("Probá con help", "Try help");
-  }
-  log.textContent = ((log.textContent || "") + "\n$ " + cmd + "\n" + out).slice(
-    -3000,
-  );
-  log.scrollTop = log.scrollHeight;
-}
-get("terminal").onsubmit = (e) => {
-  e.preventDefault();
-  const field = document.querySelector<HTMLInputElement>("[name=command]")!;
-  run(clean(field.value));
-  field.value = "";
-};
-all("[data-run]").forEach((b) => (b.onclick = () => run(b.dataset.run!)));
+setupStudio(en, still);
 const email =
   document.querySelector<HTMLAnchorElement>("#contacto a")!.innerText;
 get("copy").onclick = async () => {
@@ -372,33 +321,6 @@ form.onsubmit = async (e) => {
     button.disabled = false;
   }
 };
-async function activity() {
-  try {
-    const key = "github-profile-v2";
-    let data = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (!data || Date.now() - data.time > 900000) {
-      const r = await fetch("https://api.github.com/users/Alejor-Dev");
-      if (!r.ok) return;
-      const { public_repos, followers } = await r.json();
-      data = { public_repos, followers, time: Date.now() };
-      sessionStorage.setItem(key, JSON.stringify(data));
-    }
-    get("activity").textContent =
-      data.public_repos +
-      t(" repositorios públicos · ", " public repositories · ") +
-      data.followers +
-      t(" seguidores", " followers");
-  } catch {
-    /* Keep the profile link available offline. */
-  }
-}
-const observer = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) {
-    observer.disconnect();
-    activity();
-  }
-});
-observer.observe(get("activity").parentElement!);
 get("launch").onclick = async () => {
   const button = get<HTMLButtonElement>("launch");
   button.disabled = true;

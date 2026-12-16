@@ -1,4 +1,4 @@
-# Alejor-Dev · Portfolio 2.3
+# Alejor-Dev · Portfolio 2.4
 
 La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada carga una laptop de Three.js con editor animado y partículas. Conserva la ilustración SVG si falta WebGL o se solicita movimiento reducido o ahorro de datos. El laboratorio comparte Three.js y carga su simulación bajo demanda.
 
@@ -11,7 +11,7 @@ Con Node.js 22 o 24, ejecutá `npm ci` y luego `npm run dev`. Las rutas de inici
 - Los primeros seis elementos de `src/data/projects.ts` generan páginas individuales en ambos idiomas.
 - Las credenciales se editan en `src/data/certificates.ts`. Los PDF bilingües están en `public/`.
 - Ctrl o Cmd + K abre la búsqueda. La terminal acepta comandos predefinidos. La guía consulta el contenido local sin enviar preguntas a terceros.
-- El perfil público de GitHub se consulta al mostrar la sección de tecnologías. La caché dura 15 minutos por pestaña. El enlace sigue disponible si falla la API.
+- El perfil y los eventos públicos de GitHub se consultan al acercarse a «Sobre mí». La caché dura 15 minutos por pestaña. El enlace sigue disponible si falla la API.
 
 ## Netlify
 
@@ -31,3 +31,12 @@ Mientras no esté habilitada la detección, el formulario abre un borrador en la
 Cada proyecto tiene una tarjeta con un recorrido ilustrado de tres pasos. Los textos bilingües y el color de cada tarjeta se definen por slug en `src/data/gallery.ts`. Las ilustraciones se generan en `src/components/Hologram.astro`. El visor solicita las capturas disponibles al elegir «Ver captura».
 
 Con el visor abierto, las flechas izquierda y derecha recorren la selección filtrada. Escape cierra el visor. Elegir un paso detiene el avance automático. La preferencia de movimiento reducido desactiva las animaciones y conserva los controles manuales.
+
+## Sobre mí 2.4
+
+El panel tiene tres pestañas. Usá las flechas, Inicio y Fin para cambiar de pestaña. La demostración arranca cuando aparece la entrada de la terminal y se interrumpe al escribir. El comando `reboot` permite repetirla.
+
+- `help` muestra los comandos públicos. `Tab` completa un prefijo único y muestra alternativas si hay varias. Otra pulsación permite salir del campo.
+- ↑ y ↓ recorren hasta 50 entradas en memoria. El historial se descarta al recargar. Los comandos se procesan en el navegador, sin ejecutar código del visitante.
+- `matrix` activa y desactiva la lluvia de caracteres. Con movimiento reducido, la salida inicial y el fondo se muestran estáticos.
+- `stats` consulta los datos públicos disponibles. El indicador muestra el evento de desarrollo más reciente que se encuentre entre los últimos 30 eventos públicos de la cuenta en sus propios repositorios. Si la API falla, se mantiene el enlace al perfil.
