@@ -447,7 +447,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         <input hidden name="bot-field" />
         <label>
           {t("Nombre", "Name")}
-          <input name="name" required autocomplete="name" />
+          <input name="name" maxlength="80" required autocomplete="name" />
         </label>
         <label>
           Email
@@ -464,9 +464,14 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         </label>
         <button class="btn primary">
           <Send size={17} />
-          {t("Enviar mensaje", "Send message")}
+          <span id="sendLabel">{t("Preparar correo", "Prepare email")}</span>
         </button>
-        <p role="status"></p>
+        <p role="status">
+          {t(
+            "Revisá y enviá el mensaje desde tu aplicación de correo.",
+            "Review and send the message in your email app.",
+          )}
+        </p>
       </form>
     </section>
   </main>

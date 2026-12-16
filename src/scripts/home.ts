@@ -220,10 +220,40 @@ get("copy").onclick = async () => {
   }
 };
 const form = get<HTMLFormElement>("message");
+// Netlify strips data-netlify when it registers a static form.
+const direct = !form.hasAttribute("data-netlify");
+if (direct) {
+  get("sendLabel").textContent = t("Enviar mensaje", "Send message");
+  form.querySelector("p")!.textContent = "";
+}
+function prepareEmail(status: HTMLElement) {
+  const data = new FormData(form);
+  const message = [
+    data.get("message"),
+    "",
+    data.get("name"),
+    data.get("email"),
+  ].join("\r\n");
+  const link = document.createElement("a");
+  link.className = "accent";
+  link.textContent = t("Abrir correo ↗", "Open email ↗");
+  link.href =
+    "mailto:" +
+    email.trim() +
+    "?subject=Portfolio&body=" +
+    encodeURIComponent(message);
+  status.textContent = t(
+    "Enviá el borrador desde tu aplicación de correo. ",
+    "Send the draft from your email app. ",
+  );
+  status.append(link);
+  link.click();
+}
 form.onsubmit = async (e) => {
   e.preventDefault();
   const button = form.querySelector("button")!,
     status = form.querySelector("p")!;
+  if (!direct) return prepareEmail(status);
   button.disabled = true;
   status.textContent = t("Enviando…", "Sending…");
   try {
@@ -238,11 +268,13 @@ form.onsubmit = async (e) => {
     );
     form.reset();
   } catch {
-    status.textContent =
-      t(
-        "No se pudo confirmar el envío. Escribime a ",
-        "Delivery unconfirmed. Please email ",
-      ) + email;
+    status.textContent = t("Envío sin confirmar. ", "Delivery unconfirmed. ");
+    const fallback = document.createElement("button");
+    fallback.type = "button";
+    fallback.className = "accent";
+    fallback.textContent = t("Preparar correo", "Prepare email");
+    fallback.onclick = () => prepareEmail(status);
+    status.append(fallback);
   } finally {
     button.disabled = false;
   }

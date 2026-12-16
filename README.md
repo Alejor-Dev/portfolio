@@ -16,3 +16,5 @@ Con Node.js 22 o 24, ejecutá `npm ci` y luego `npm run dev`. Las rutas de inici
 ## Netlify
 
 El sitio se compila en `dist`. El formulario requiere detección de formularios en Netlify y un despliegue que incluya esta versión. Verificá la recepción de una prueba en el panel de Forms antes de anunciarlo. El servidor local no procesa mensajes.
+
+Mientras no esté habilitada la detección, el formulario abre un borrador en la aplicación de correo del visitante. El envío requiere su intervención.
