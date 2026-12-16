@@ -1,6 +1,6 @@
-# Alejor-Dev · Portfolio 2.0
+# Alejor-Dev · Portfolio 2.2
 
-La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada usa SVG y CSS. El laboratorio carga Three.js al iniciar la simulación.
+La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada carga una laptop de Three.js con editor animado y partículas. Conserva la ilustración SVG si falta WebGL o se solicita movimiento reducido o ahorro de datos. El laboratorio comparte Three.js y carga su simulación bajo demanda.
 
 ## Desarrollo
 
@@ -18,3 +18,10 @@ Con Node.js 22 o 24, ejecutá `npm ci` y luego `npm run dev`. Las rutas de inici
 El sitio se compila en `dist`. El formulario requiere detección de formularios en Netlify y un despliegue que incluya esta versión. Verificá la recepción de una prueba en el panel de Forms antes de anunciarlo. El servidor local no procesa mensajes.
 
 Mientras no esté habilitada la detección, el formulario abre un borrador en la aplicación de correo del visitante. El envío requiere su intervención.
+
+## Probar la portada 2.2
+
+1. Mové el puntero sobre la laptop y verificá la inclinación y la respuesta de las partículas.
+2. Bajá hasta Proyectos y volvé al inicio. La cámara y la entrada de las tarjetas siguen el desplazamiento en ambos sentidos.
+3. Pausá desde la portada y recargá. La preferencia debe conservarse. Activá las animaciones para volver al modelo 3D.
+4. Con movimiento reducido, verificá que la ilustración estática aparezca y que los proyectos sigan accesibles sin animación.

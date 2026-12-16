@@ -56,6 +56,7 @@ function schedule() {
   scheduled = true;
   requestAnimationFrame(() => {
     active();
+    travel();
     scheduled = false;
   });
 }
@@ -84,7 +85,7 @@ function motion() {
   pause.setAttribute("aria-label", get("motion").textContent!);
   pause.title = get("motion").textContent!;
   pause.onclick = () => get("motion").click();
-  if (still()) get("art").style.transform = "";
+  get("art").dispatchEvent(new Event("motionchange"));
 }
 motion();
 reduce.onchange = motion;
@@ -110,18 +111,43 @@ setInterval(() => {
     get("role").textContent = roles[++index % roles.length];
 }, 3200);
 const art = get("art");
-art.onpointermove = (e) => {
-  if (!still() && e.pointerType === "mouse") {
-    const b = art.getBoundingClientRect();
-    art.style.transform =
-      "perspective(900px) rotateY(" +
-      ((e.clientX - b.left) / b.width - 0.5) * 15 +
-      "deg) rotateX(" +
-      (0.5 - (e.clientY - b.top) / b.height) * 12 +
-      "deg)";
-  }
+const projectsSection = get("proyectos");
+const hero = document.querySelector<HTMLElement>(".hero")!;
+const ease = (x: number) => {
+  const a = Math.max(0, Math.min(1, x));
+  return a * a * (3 - 2 * a);
 };
-art.onpointerleave = () => (art.style.transform = "");
+function travel() {
+  const top = projectsSection.getBoundingClientRect().top;
+  const ratio = still()
+    ? 0
+    : ease((innerHeight * 0.87 - top) / (innerHeight * 0.68));
+  art.dataset.travel = ratio.toFixed(3);
+  hero.style.setProperty("--flight", String(ratio));
+  projectsSection.style.setProperty(
+    "--arrival",
+    String(
+      still() ? 1 : ease((innerHeight * 0.91 - top) / (innerHeight * 0.5)),
+    ),
+  );
+}
+let started = false;
+function boot() {
+  travel();
+  if (
+    started ||
+    still() ||
+    (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData
+  )
+    return;
+  started = true;
+  import("./laptop")
+    .then(({ mount }) => mount(art, still))
+    .catch(() => art.classList.remove("live"));
+}
+art.addEventListener("motionchange", boot);
+boot();
 const query = get<HTMLInputElement>("query"),
   filter = get<HTMLSelectElement>("filter"),
   more = get("more");
