@@ -1,0 +1,49 @@
+---
+import { MessagesSquare, Send } from "lucide-astro";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+---
+
+<details class="guide panel pad">
+  <summary>
+    <MessagesSquare />
+    {en ? "Ask about my work" : "Preguntá sobre mi trabajo"}
+  </summary>
+  <p>
+    {en
+      ? "This local search uses the content of this site. Try “AI projects” or “Python”."
+      : "La búsqueda usa el contenido del portfolio y funciona en tu navegador. Probá con “proyectos de IA” o “Python”."}
+  </p>
+  <form id="ask" class="row">
+    <input
+      class="field"
+      required
+      maxlength="180"
+      aria-label={en ? "Question" : "Pregunta"}
+      placeholder={en ? "What has Alejo built?" : "¿Qué desarrolló Alejo?"}
+    />
+    <button class="btn" aria-label={en ? "Search" : "Buscar"}>
+      <Send size={18} />
+    </button>
+  </form>
+  <div id="answers" aria-live="polite"></div>
+</details>
+<style>
+  .guide {
+    margin-top: 36px;
+  }
+  .guide summary {
+    color: var(--cyan);
+    font-size: 17px;
+  }
+  .guide input {
+    flex: 1;
+  }
+  #answers :global(a) {
+    display: block;
+    margin-top: 16px;
+    color: #bdd6ff;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { pathFor, featured } from "../data/projects";
+interface Props {
+  project: (typeof featured)[number];
+  en: boolean;
+}
+const { project: p, en } = Astro.props;
+const i = Number(en);
+---
+
+<Layout title={p.title + " | Alejo Rodríguez"} description={p.summary[i]}>
+  <main class="wrap case">
+    <div class="row">
+      <a class="accent" href={(en ? "/en/" : "/") + "#proyectos"}>
+        ← {en ? "Projects" : "Proyectos"}
+      </a>
+      <a href={pathFor(p.slug, !en)}>{en ? "ES" : "EN"}</a>
+    </div>
+    <h1>{p.title}</h1>
+    <h3>{p.summary[i]}</h3>
+    <p>{p.detail[i]}</p>
+    <small>
+      {p.tags.map((s) => (en && s === "IA" ? "AI" : s)).join(" · ")}
+    </small>
+    {p.image && <img src={p.image} alt={p.title} />}
+    <div class="actions">
+      <a href={p.url} class="btn primary">
+        GitHub ↗
+      </a>
+    </div>
+  </main>
+</Layout>

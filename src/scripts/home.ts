@@ -1,0 +1,397 @@
+const get = <T extends HTMLElement = HTMLElement>(id: string) =>
+  document.getElementById(id) as T;
+const all = (s: string) =>
+  Array.from(document.querySelectorAll<HTMLElement>(s));
+const en = document.documentElement.lang === "en";
+const t = (es: string, eng: string) => (en ? eng : es);
+const clean = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+const menu = get("menu");
+function nav(open: boolean) {
+  get("nav").classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", String(open));
+}
+menu.onclick = () => nav(!get("nav").classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target as Node)) nav(false);
+});
+const links = all("nav a");
+function active() {
+  const current = links
+    .filter(
+      (a) =>
+        get(a.getAttribute("href")!.slice(1)).getBoundingClientRect().top < 180,
+    )
+    .pop();
+  links.forEach((a) =>
+    a === current
+      ? a.setAttribute("aria-current", "location")
+      : a.removeAttribute("aria-current"),
+  );
+}
+active();
+window.addEventListener("scroll", active, { passive: true });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+let paused = localStorage.getItem("still") === "true";
+const still = () => paused || reduce.matches;
+function motion() {
+  document.documentElement.classList.toggle("still", still());
+  for (const id of ["motion", "toggle"]) {
+    get(id).textContent = reduce.matches
+      ? t("Movimiento reducido", "Reduced motion")
+      : paused
+        ? t("Activar animaciones", "Enable motion")
+        : t("Pausar animaciones", "Pause motion");
+    get<HTMLButtonElement>(id).disabled = reduce.matches;
+    get(id).onclick = () => {
+      paused = !paused;
+      localStorage.setItem("still", String(paused));
+      motion();
+    };
+  }
+  if (still()) get("art").style.transform = "";
+}
+motion();
+reduce.onchange = motion;
+const roles = [
+  "Backend & APIs",
+  t("Inteligencia artificial", "Artificial intelligence"),
+  t("Automatización", "Automation"),
+  "AI Agents & MCP",
+];
+let index = 0;
+setInterval(() => {
+  if (!still() && !document.hidden)
+    get("role").textContent = roles[++index % roles.length];
+}, 3200);
+const art = get("art");
+art.onpointermove = (e) => {
+  if (!still() && e.pointerType === "mouse") {
+    const b = art.getBoundingClientRect();
+    art.style.transform =
+      "perspective(900px) rotateY(" +
+      ((e.clientX - b.left) / b.width - 0.5) * 15 +
+      "deg) rotateX(" +
+      (0.5 - (e.clientY - b.top) / b.height) * 12 +
+      "deg)";
+  }
+};
+art.onpointerleave = () => (art.style.transform = "");
+const query = get<HTMLInputElement>("query"),
+  filter = get<HTMLSelectElement>("filter"),
+  more = get("more");
+const cards = all(".project");
+let expanded = false;
+function update() {
+  const term = clean(query.value);
+  let count = 0;
+  cards.forEach((card, i) => {
+    card.hidden =
+      !(term || filter.value || expanded || i < 6) ||
+      !clean(card.textContent || "").includes(term) ||
+      (!!filter.value && !card.dataset.tags!.split(",").includes(filter.value));
+    if (!card.hidden) count++;
+  });
+  more.hidden = !!(term || filter.value);
+  more.textContent = expanded
+    ? t("Ver destacados", "Show featured")
+    : t(
+        "Ver los " + cards.length + " proyectos",
+        "View all " + cards.length + " projects",
+      );
+  get("count").textContent = more.hidden
+    ? count + " " + t("resultados", "results")
+    : "";
+}
+query.oninput = filter.onchange = update;
+more.onclick = () => {
+  expanded = !expanded;
+  update();
+  if (!expanded) get("proyectos").scrollIntoView();
+};
+all("[data-tech]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      query.value = "";
+      filter.value = b.dataset.tech!;
+      update();
+      get("proyectos").scrollIntoView();
+      filter.focus({ preventScroll: true });
+    }),
+);
+update();
+const provider = get<HTMLSelectElement>("provider");
+provider.onchange = () =>
+  all("details").forEach(
+    (d) =>
+      (d.hidden = !!provider.value && d.dataset.provider !== provider.value),
+  );
+const palette = get<HTMLDialogElement>("palette"),
+  search = get<HTMLInputElement>("commandSearch");
+const actions = all("#results>*");
+search.oninput = () =>
+  actions.forEach(
+    (a) =>
+      (a.hidden = !clean(a.textContent || "").includes(clean(search.value))),
+  );
+search.onkeydown = (e) => {
+  if (e.key === "Enter") actions.find((a) => !a.hidden)?.click();
+};
+get("search").onclick = () => {
+  search.value = "";
+  actions.forEach((a) => (a.hidden = false));
+  palette.showModal();
+  search.focus();
+};
+get("close").onclick = () => palette.close();
+get("results").addEventListener("click", () => palette.close());
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    palette.open ? palette.close() : get("search").click();
+  }
+  if (e.key === "Escape") nav(false);
+});
+const log = get("log"),
+  help = log.innerText.split("$ help").pop();
+function run(cmd: string) {
+  let out = "";
+  switch (cmd) {
+    case "clear":
+      log.textContent = "";
+      return;
+    case "matrix":
+      document.body.classList.toggle("matrix");
+      out = "01000001 01010010";
+      break;
+    case "about":
+    case "whoami":
+      out = get("bio").innerText;
+      break;
+    case "help":
+      out = help || "";
+      break;
+    case "github":
+      window.open("https://github.com/Alejor-Dev", "_blank", "noopener");
+      break;
+    case "cv":
+      get("cv").click();
+      break;
+    case "projects":
+    case "contact":
+    case "skills":
+    case "education":
+      get(
+        {
+          projects: "proyectos",
+          contact: "contacto",
+          skills: "tecnologias",
+          education: "certificados",
+        }[cmd],
+      ).scrollIntoView();
+      break;
+    default:
+      out = t("Probá con help", "Try help");
+  }
+  log.textContent = ((log.textContent || "") + "\n$ " + cmd + "\n" + out).slice(
+    -3000,
+  );
+  log.scrollTop = log.scrollHeight;
+}
+get("terminal").onsubmit = (e) => {
+  e.preventDefault();
+  const field = document.querySelector<HTMLInputElement>("[name=command]")!;
+  run(clean(field.value));
+  field.value = "";
+};
+all("[data-run]").forEach((b) => (b.onclick = () => run(b.dataset.run!)));
+const email =
+  document.querySelector<HTMLAnchorElement>("#contacto a")!.innerText;
+get("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(email);
+    get("copy").textContent = t("Copiado", "Copied");
+  } catch {
+    window.prompt("Email", email);
+  }
+};
+const form = get<HTMLFormElement>("message");
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const button = form.querySelector("button")!,
+    status = form.querySelector("p")!;
+  button.disabled = true;
+  status.textContent = t("Enviando…", "Sending…");
+  try {
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => body.append(key, String(value)));
+    const response = await fetch("/", { method: "POST", body });
+    if (!response.ok || ["localhost", "127.0.0.1"].includes(location.hostname))
+      throw Error();
+    status.textContent = t(
+      "Mensaje enviado. ¡Gracias!",
+      "Message sent. Thanks!",
+    );
+    form.reset();
+  } catch {
+    status.textContent =
+      t(
+        "No se pudo confirmar el envío. Escribime a ",
+        "Delivery unconfirmed. Please email ",
+      ) + email;
+  } finally {
+    button.disabled = false;
+  }
+};
+async function activity() {
+  try {
+    const key = "github-profile-v2";
+    let data = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (!data || Date.now() - data.time > 900000) {
+      const r = await fetch("https://api.github.com/users/Alejor-Dev");
+      if (!r.ok) return;
+      const { public_repos, followers } = await r.json();
+      data = { public_repos, followers, time: Date.now() };
+      sessionStorage.setItem(key, JSON.stringify(data));
+    }
+    get("activity").textContent =
+      data.public_repos +
+      t(" repositorios públicos · ", " public repositories · ") +
+      data.followers +
+      t(" seguidores", " followers");
+  } catch {
+    /* Keep the profile link available offline. */
+  }
+}
+const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    observer.disconnect();
+    activity();
+  }
+});
+observer.observe(get("activity").parentElement!);
+get("launch").onclick = async () => {
+  const button = get<HTMLButtonElement>("launch");
+  button.disabled = true;
+  try {
+    const { launch } = await import("./lab");
+    launch(get("lab"), still);
+    button.hidden = true;
+  } catch {
+    button.textContent = t(
+      "WebGL no disponible. Reintentar",
+      "WebGL unavailable. Retry",
+    );
+    button.disabled = false;
+  }
+};
+
+// Match a question against rendered content without sending visitor data to a server.
+const ask = get<HTMLFormElement>("ask");
+const answers = get("answers");
+const normalize = (text: string) =>
+  clean(text)
+    .replace(/inteligencia artificial|artificial intelligence|\bai\b/g, "ia")
+    .replace(/\bapis?\b/g, "api")
+    .replace(/\b(agentes?|agents?)\b/g, "agent");
+const sources = [
+  ...cards.map((card) => ({
+    title: card.querySelector("h3")!.textContent!,
+    text: card.querySelector("p")!.textContent!,
+    keys: card.dataset.tags!,
+    href: card.querySelector("a")!.href,
+  })),
+  {
+    title: "Alejo Rodríguez",
+    text: get("bio").innerText,
+    keys: "about who bio quien",
+    href: "#sobre_mi",
+  },
+  {
+    title: t("Formación", "Education"),
+    text: all(".timeline>div")
+      .map((el) => el.innerText.replace(/\n/g, " "))
+      .join(" · "),
+    keys: "estudio formacion ingles english education certificados certificates",
+    href: "#certificados",
+  },
+  {
+    title: t("Contacto", "Contact"),
+    text: email,
+    keys: "contacto correo mail contactar linkedin email contact contactarlo",
+    href: "#contacto",
+  },
+  {
+    title: "Stack",
+    text: all(".skills h3")
+      .map((el) => el.innerText)
+      .join(" · "),
+    keys:
+      "skills technologies tecnologias " +
+      all(".skills .row>*")
+        .map((el) => el.innerText)
+        .join(" "),
+    href: "#tecnologias",
+  },
+];
+ask.onsubmit = (e) => {
+  e.preventDefault();
+  const terms = normalize(ask.querySelector("input")!.value)
+    .split(/[^a-z0-9+#]+/)
+    .filter(
+      (w) =>
+        w.length > 1 &&
+        ![
+          "de",
+          "en",
+          "la",
+          "los",
+          "que",
+          "del",
+          "las",
+          "por",
+          "alejo",
+          "para",
+          "con",
+          "tiene",
+          "una",
+          "what",
+          "the",
+          "has",
+          "with",
+          "does",
+          "and",
+          "his",
+          "projects",
+          "proyectos",
+        ].includes(w),
+    );
+  answers.replaceChildren();
+  const matches = sources
+    .map((s) => {
+      const words = normalize(s.title + " " + s.text + " " + s.keys).split(
+        /[^a-z0-9+#]+/,
+      );
+      return {
+        ...s,
+        score: terms.filter((term) => words.includes(term)).length,
+      };
+    })
+    .filter((s) => s.score || !terms.length)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+  for (const match of matches) {
+    const link = document.createElement("a");
+    link.href = match.href;
+    link.textContent = match.title + " — " + match.text + " ↗";
+    answers.append(link);
+  }
+  if (!matches.length)
+    answers.textContent =
+      t("Sin coincidencias. Podés escribirme a ", "No matches. Please email ") +
+      email;
+};

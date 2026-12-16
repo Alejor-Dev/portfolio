@@ -1,0 +1,509 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Device from "./Device.astro";
+import Guide from "./Guide.astro";
+import { github, linkedin, email, projects, pathFor } from "../data/projects";
+import { CERTIFICATES } from "../data/certificates";
+import {
+  CodeXml,
+  ArrowUpRight,
+  ArrowRight,
+  MapPin,
+  Download,
+  Menu,
+  Search,
+  Mail,
+  Github,
+  Linkedin,
+  Globe,
+  Database,
+  X,
+  Box,
+  Send,
+  Terminal,
+} from "lucide-astro";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const l = Number(en);
+const t = (es: string, eng: string) => (en ? eng : es);
+const nav = [
+  ["top", t("Inicio", "Home")],
+  ["proyectos", t("Proyectos", "Projects")],
+  ["sobre_mi", t("Sobre mí", "About")],
+  ["tecnologias", t("Tecnologías", "Stack")],
+  ["certificados", t("Formación", "Education")],
+  ["labs", "Labs"],
+];
+const role = t("Desarrollador Full-Stack", "Full-Stack Developer");
+const description = t(
+  "Desarrollo aplicaciones web y APIs desde Tucumán, Argentina. Integro inteligencia artificial para automatizar tareas.",
+  "I build web apps and APIs in Tucumán, Argentina. I integrate AI to automate everyday tasks.",
+);
+const cv = en ? "/Alejo-Rodriguez-EN.pdf" : "/Alejo-Rodriguez-ES.pdf";
+const skills = [
+  [
+    "Frontend",
+    "React",
+    "Astro",
+    "TypeScript",
+    "Tailwind",
+    "HTML",
+    "CSS",
+    "Bootstrap",
+  ],
+  [
+    "Backend",
+    "Node.js",
+    "Express",
+    "JavaScript",
+    "Python",
+    "PHP",
+    "C#",
+    "WebSockets",
+  ],
+  ["Data & AI", "SQL", "PostgreSQL", "SQLite", "MySQL", "MongoDB", "MCP", "IA"],
+  [
+    "Mobile & Tools",
+    "Android",
+    "Kotlin",
+    "Rust",
+    "PowerShell",
+    "Git",
+    "Figma",
+    "Netlify",
+    "Vercel",
+    "Notion",
+  ],
+];
+const commands = [
+  "help",
+  "about",
+  "skills",
+  "projects",
+  "education",
+  "contact",
+  "github",
+  "cv",
+  "clear",
+  "matrix",
+];
+const contact = t("Contacto", "Contact");
+const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
+---
+
+<Layout title={"Alejo Rodríguez | " + role} description={description}>
+  <a class="skip" href="#main">
+    {t("Saltar al contenido", "Skip to content")}
+  </a>
+  <div id="top"></div>
+  <header class="wrap">
+    <a class="brand" href="#top">
+      <CodeXml size={29} />
+      Alejor<span>.dev</span>
+    </a>
+    <nav id="nav">
+      {nav.map(([id, label]) => (
+        <a href={"#" + id}>{label}</a>
+      ))}
+      <a class="nav-contact" href="#contacto">
+        {contact}
+      </a>
+    </nav>
+    <div class="row">
+      <button id="search" aria-label={t("Buscar", "Search")}>
+        <Search size={18} />
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a id="language" href={en ? "/" : "/en/"}>
+        {en ? "ES" : "EN"}
+      </a>
+      <a class="btn small" href="#contacto">
+        {contact}
+        <ArrowUpRight size={16} />
+      </a>
+      <button
+        id="menu"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label={en ? "Menu" : "Menú"}
+      >
+        <Menu />
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div>
+        <div class="status">
+          <i></i>
+          {t("Disponible para proyectos", "Available for projects")}
+        </div>
+        <h1>
+          Alejo <span>Rodríguez</span>
+        </h1>
+        <h2>{role}</h2>
+        <div class="type">
+          <span>&gt;</span> <span id="role">Backend & APIs</span>
+          <b>_</b>
+        </div>
+        <p>
+          {t(
+            "Creo aplicaciones web y APIs, y automatizo procesos con inteligencia artificial.",
+            "I build web applications and APIs, and automate workflows with AI.",
+          )}
+        </p>
+        <div class="row actions">
+          <a href="#proyectos" class="btn primary">
+            {t("Ver proyectos", "View projects")}
+            <ArrowRight size={18} />
+          </a>
+          <a href={cv} download class="btn" id="cv">
+            <Download size={17} />
+            {t("Descargar CV", "Download CV")}
+          </a>
+        </div>
+        <div class="row social">
+          <a href={github} aria-label="GitHub">
+            <Github size={21} />
+          </a>
+          <a href={linkedin} aria-label="LinkedIn">
+            <Linkedin size={21} />
+          </a>
+          <a href={"mailto:" + email} aria-label="Email">
+            <Mail size={21} />
+          </a>
+          <small class="row">
+            <MapPin size={15} /> Tucumán, Argentina
+          </small>
+        </div>
+      </div>
+      <div id="art">
+        <Device />
+      </div>
+    </section>
+    <section id="proyectos">
+      <div class="heading">
+        <div>
+          <small>01 / PORTFOLIO</small>
+          <h2>{t("Proyectos", "Projects")}</h2>
+        </div>
+        <div class="row">
+          <label class="field">
+            <Search size={17} />
+            <input
+              type="search"
+              id="query"
+              aria-label={t("Buscar proyecto", "Find project")}
+              placeholder={t("Buscar proyecto", "Find project")}
+            />
+          </label>
+          <select id="filter" aria-label={t("Tecnología", "Technology")}>
+            <option value="">
+              {t("Todas las tecnologías", "All technologies")}
+            </option>
+            {[...new Set(projects.flatMap((p) => p.tags))].sort().map((tag) => (
+              <option value={tag}>{tech(tag)}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div class="cards">
+        {projects.map((p, i) => (
+          <article data-tags={p.tags.join(",")} class="panel project">
+            <a href={i < 6 ? pathFor(p.slug, en) : p.url}>
+              <div class="cover">
+                {p.image ? (
+                  <img
+                    loading="lazy"
+                    width="720"
+                    height="405"
+                    src={p.image}
+                    alt=""
+                  />
+                ) : i === 3 ? (
+                  <Globe size={90} />
+                ) : (
+                  <Database size={90} />
+                )}
+              </div>
+              <div class="pad">
+                <h3>
+                  {p.title}
+                  {i < 6 ? <ArrowRight /> : <ArrowUpRight />}
+                </h3>
+                <p>{p.summary[l]}</p>
+                <div class="row">
+                  {p.tags.map((tag) => (
+                    <span>{tech(tag)}</span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+      <p id="count" role="status"></p>
+      <button class="btn" id="more" hidden>
+        {t("Ver los 15 proyectos", "View all 15 projects")}
+      </button>
+    </section>
+    <section id="sobre_mi" class="split">
+      <div>
+        <small>02 / WHOAMI</small>
+        <h2>{t("Sobre mí", "About me")}</h2>
+        <p id="bio">
+          {t(
+            "Soy Alejo, ingeniero en Informática de Tucumán. Me gusta trabajar en ambos lados de una aplicación, desde el diseño de la API hasta lo que ve la persona que la usa.",
+            "I’m Alejo, a computer engineer from Tucumán. I enjoy working on both sides of an application, from API design to the interface people use.",
+          )}
+        </p>
+        <p>
+          {t(
+            "En mis proyectos exploro cómo conectar agentes de IA con herramientas y datos. En mi tiempo libre desarrollo videojuegos con Unity y Godot.",
+            "My projects explore how AI agents connect to tools and data. In my spare time I explore game development with Unity and Godot.",
+          )}
+        </p>
+        <a class="row accent" href="#contacto">
+          {t("Hablemos", "Get in touch")} <ArrowUpRight size={18} />
+        </a>
+      </div>
+      <div class="panel console">
+        <div class="bar row">
+          <Terminal size={18} />
+          alejo@portfolio ~
+        </div>
+        <pre
+          id="log"
+          aria-live="polite"
+        >$ whoami<br/>Alejo Rodríguez · {role}<br/><br/>$ help<br/>{commands.join('  ')}</pre>
+        <form id="terminal">
+          <label class="row">
+            ${" "}
+            <input
+              name="command"
+              aria-label={t("Comando", "Command")}
+              autocomplete="off"
+              maxlength="60"
+              placeholder="help"
+            />
+          </label>
+          <button aria-label="Enter">
+            <ArrowRight size={18} />
+          </button>
+        </form>
+        <div class="row">
+          {commands.slice(1, 6).map((c) => (
+            <button data-run={c}>{c}</button>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Guide en={en} />
+    <section id="tecnologias">
+      <small>03 / STACK</small>
+      <h2>{t("Tecnologías", "Technologies")}</h2>
+      <div class="skills">
+        {skills.map(([name, ...tags]) => (
+          <div class="panel pad">
+            <h3>{name}</h3>
+            <div class="row">
+              {tags.map((tag) =>
+                projects.some((p) => p.tags.includes(tag)) ? (
+                  <button data-tech={tag}>{tech(tag)} ↗</button>
+                ) : (
+                  <span>{tag}</span>
+                ),
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="row activity">
+        <Github />
+        <a href={github}>@Alejor-Dev ↗</a>
+        <span id="activity"></span>
+      </div>
+    </section>
+    <section id="certificados">
+      <small>04 / BACKGROUND</small>
+      <h2>{t("Formación y certificados", "Education & certificates")}</h2>
+      <div class="split">
+        <div class="timeline">
+          {[
+            [
+              "UNT · FACET",
+              t("Ingeniería en Informática", "Computer Engineering"),
+            ],
+            ["UTN", t("Ingeniería en Sistemas", "Systems Engineering")],
+            ["RollingCode School", role],
+            ["Aticana", t("Inglés B2", "English B2")],
+          ].map(([name, degree]) => (
+            <div>
+              <h3>{name}</h3>
+              <p>{degree}</p>
+            </div>
+          ))}
+        </div>
+        <div>
+          <select id="provider" aria-label={t("Institución", "Provider")}>
+            <option value="">
+              {t("Todas las instituciones", "All providers")}
+            </option>
+            {[...new Set(CERTIFICATES.map((c) => c[1]))].map((name) => (
+              <option>{name}</option>
+            ))}
+          </select>
+          <div class="certs">
+            {CERTIFICATES.map(
+              ([title, provider, description, logo, , link]) => (
+                <details data-provider={provider}>
+                  <summary>
+                    <img
+                      src={logo}
+                      width="36"
+                      height="32"
+                      alt=""
+                      loading="lazy"
+                    />
+                    <div>
+                      {title}
+                      <p>{provider}</p>
+                    </div>
+                  </summary>
+                  {!en && <p>{description}</p>}
+                  <a
+                    class="accent"
+                    href={
+                      link ||
+                      "mailto:" +
+                        email +
+                        "?subject=" +
+                        encodeURIComponent(title || "")
+                    }
+                  >
+                    {link
+                      ? t("Ver certificado", "Verify certificate")
+                      : t("Solicitar certificado", "Request certificate")}{" "}
+                    ↗
+                  </a>
+                </details>
+              ),
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="labs" class="split">
+      <div>
+        <small>05 / PLAYGROUND</small>
+        <h2>Alejo Labs</h2>
+        <p>
+          {t(
+            "Explorá una red en 3D. Arrastrá para girarla o usá las flechas del teclado.",
+            "Explore a 3D network. Drag or use the arrow keys to rotate.",
+          )}
+        </p>
+        <button class="btn" id="launch">
+          <Box size={18} />
+          {t("Iniciar simulación", "Launch simulation")}
+        </button>
+      </div>
+      <div class="panel" id="lab">
+        <Box size={84} />
+      </div>
+    </section>
+    <section id="contacto" class="split">
+      <div>
+        <small>06 / CONTACT</small>
+        <h2>{t("Hablemos", "Get in touch")}</h2>
+        <div class="row">
+          <a class="accent" href={"mailto:" + email}>
+            {email}
+          </a>
+          <button id="copy">{t("Copiar", "Copy")}</button>
+        </div>
+        <div class="row actions">
+          <a class="btn" href={linkedin}>
+            LinkedIn ↗
+          </a>
+          <a class="btn" href={github}>
+            GitHub ↗
+          </a>
+          <a class="btn" href="https://discord.com/users/222491467275436033">
+            Discord ↗
+          </a>
+        </div>
+      </div>
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        id="message"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <input hidden name="bot-field" />
+        <label>
+          {t("Nombre", "Name")}
+          <input name="name" required autocomplete="name" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          {t("Mensaje", "Message")}
+          <textarea
+            rows="4"
+            name="message"
+            required
+            maxlength="2000"
+          ></textarea>
+        </label>
+        <button class="btn primary">
+          <Send size={17} />
+          {t("Enviar mensaje", "Send message")}
+        </button>
+        <p role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap row">
+    © {new Date().getFullYear()} Alejo Rodríguez <button id="motion"></button>
+    <a href="#top">{t("Volver arriba", "Back to top")} ↑</a>
+  </footer>
+  <dialog id="palette" class="panel" aria-label={t("Acciones", "Actions")}>
+    <div class="row">
+      <input
+        id="commandSearch"
+        autofocus
+        placeholder={t(
+          "Buscar una acción o proyecto…",
+          "Find an action or project…",
+        )}
+        aria-label={t("Buscar", "Search")}
+      />
+      <button id="close" aria-label={t("Cerrar", "Close")}>
+        <X />
+      </button>
+    </div>
+    <div id="results">
+      {[...nav, ["contacto", contact]].map(([id, label]) => (
+        <a href={"#" + id}>{label}</a>
+      ))}
+      <a href={cv} download>
+        CV ↓
+      </a>
+      <a href={en ? "/" : "/en/"}>{en ? "Español" : "English"}</a>
+      <button id="toggle"></button>
+      {projects.map((p, i) => (
+        <a href={i < 6 ? pathFor(p.slug, en) : p.url}>{p.title} ↗</a>
+      ))}
+    </div>
+  </dialog>
+  <script>
+    import "../scripts/home";
+  </script>
+</Layout>
