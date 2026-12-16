@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { pathFor, featured } from "../data/projects";
+interface Props {
+  project: (typeof featured)[number];
+  en: boolean;
+}
+const { project: p, en } = Astro.props;
+const i = Number(en);
+const pos = featured.findIndex((item) => item.slug === p.slug);
+const next = featured[(pos + 1) % featured.length];
+---
+
+<Layout title={p.title + " | Alejo Rodríguez"} description={p.summary[i]}>
+  <main class="wrap case">
+    <div class="row">
+      <a class="accent" href={(en ? "/en/" : "/") + "#proyectos"}>
+        ← {en ? "Projects" : "Proyectos"}
+      </a>
+      <a href={pathFor(p.slug, !en)}>{en ? "ES" : "EN"}</a>
+    </div>
+    <small>
+      0{pos + 1} / 0{featured.length}
+    </small>
+    <h1>{p.title}</h1>
+    <h2>{p.summary[i]}</h2>
+    <p>{p.detail[i]}</p>
+    <small>
+      {p.tags.map((s) => (en && s === "IA" ? "AI" : s)).join(" · ")}
+    </small>
+    {p.image && (
+      <img src={p.preview ? p.preview + "-960.webp" : p.image} alt={p.title} />
+    )}
+    <div class="actions row">
+      <a href={p.url} class="btn primary">
+        GitHub ↗
+      </a>
+      <a href={pathFor(next.slug, en)} class="btn">
+        {en ? "Next" : "Siguiente"} · {next.title} →
+      </a>
+    </div>
+  </main>
+</Layout>

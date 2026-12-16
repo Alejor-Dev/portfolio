@@ -1,0 +1,287 @@
+---
+import Labs from "./Labs.astro";
+import Technologies from "./Technologies.astro";
+import Layout from "../layouts/Layout.astro";
+import About from "./About.astro";
+import Gallery from "./Gallery.astro";
+import Device from "./Device.astro";
+import Guide from "./Guide.astro";
+import { github, linkedin, email, projects, pathFor } from "../data/projects";
+import Education from "./Education.astro";
+import {
+  CodeXml,
+  Pause,
+  Play,
+  ArrowUpRight,
+  ArrowRight,
+  MapPin,
+  Download,
+  Menu,
+  Search,
+  Mail,
+  Github,
+  Linkedin,
+  X,
+  Send,
+} from "lucide-astro";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+
+const t = (es: string, eng: string) => (en ? eng : es);
+const nav = [
+  ["top", t("Inicio", "Home")],
+  ["proyectos", t("Proyectos", "Projects")],
+  ["sobre_mi", t("Sobre mí", "About")],
+  ["tecnologias", t("Tecnologías", "Stack")],
+  ["certificados", t("Formación", "Education")],
+  ["labs", "Labs"],
+];
+const role = t("Desarrollador Full-Stack", "Full-Stack Developer");
+const description = t(
+  "Desarrollo aplicaciones web y APIs desde Tucumán, Argentina. Integro inteligencia artificial para automatizar tareas.",
+  "I build web apps and APIs in Tucumán, Argentina. I integrate AI to automate everyday tasks.",
+);
+const cv = en ? "/Alejo-Rodriguez-EN.pdf" : "/Alejo-Rodriguez-ES.pdf";
+const contact = t("Contacto", "Contact");
+const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
+---
+
+<Layout title={"Alejo Rodríguez | " + role} description={description}>
+  <a class="skip" href="#main">
+    {t("Saltar al contenido", "Skip to content")}
+  </a>
+  <div id="top"></div>
+  <div id="progress" aria-hidden="true"></div>
+  <header class="wrap">
+    <a class="brand" href="#top">
+      <CodeXml aria-hidden="true" size={29} />
+      Alejor<span>.dev</span>
+    </a>
+    <nav id="nav">
+      {nav.map(([id, label]) => (
+        <a href={"#" + id}>{label}</a>
+      ))}
+      <a class="nav-contact" href="#contacto">
+        {contact}
+      </a>
+    </nav>
+    <div class="row">
+      <button id="search" aria-label={t("Buscar", "Search")}>
+        <Search aria-hidden="true" size={18} />
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a id="language" href={en ? "/" : "/en/"}>
+        {en ? "ES" : "EN"}
+      </a>
+      <a class="btn small" href="#contacto">
+        {contact}
+        <ArrowUpRight aria-hidden="true" size={16} />
+      </a>
+      <button
+        id="menu"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label={en ? "Menu" : "Menú"}
+      >
+        <Menu aria-hidden="true" />
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div>
+        <div class="status">
+          <i></i>
+          {t("Disponible para proyectos", "Available for projects")}
+        </div>
+        <h1>
+          Alejo <span>Rodríguez</span>
+        </h1>
+        <p class="occupation">{role}</p>
+        <div class="type" aria-hidden="true">
+          <span>&gt;</span> <span id="role">Backend & APIs</span>
+          <b>_</b>
+        </div>
+        <p>
+          {t(
+            "Creo aplicaciones web y APIs, y automatizo procesos con inteligencia artificial.",
+            "I build web applications and APIs, and automate workflows with AI.",
+          )}
+        </p>
+        <div class="row actions">
+          <a href="#proyectos" class="btn primary">
+            {t("Ver proyectos", "View projects")}
+            <ArrowRight aria-hidden="true" size={18} />
+          </a>
+          <a href={cv} download class="btn" id="cv">
+            <Download aria-hidden="true" size={17} />
+            {t("Descargar CV", "Download CV")}
+          </a>
+        </div>
+        <div class="row social">
+          <a href={github} aria-label="GitHub">
+            <Github aria-hidden="true" size={21} />
+          </a>
+          <a href={linkedin} aria-label="LinkedIn">
+            <Linkedin aria-hidden="true" size={21} />
+          </a>
+          <a href={"mailto:" + email} aria-label="Email">
+            <Mail aria-hidden="true" size={21} />
+          </a>
+          <small class="row">
+            <MapPin aria-hidden="true" size={15} /> Tucumán, Argentina
+          </small>
+        </div>
+      </div>
+      <div class="scene">
+        <div id="art">
+          <Device />
+        </div>
+        <button id="pause" aria-label={t("Pausar animaciones", "Pause motion")}>
+          <Pause aria-hidden="true" size={15} />
+          <Play aria-hidden="true" size={15} />
+        </button>
+      </div>
+    </section>
+    <section id="proyectos">
+      <div class="heading">
+        <div>
+          <small>01 / {t("TRABAJOS SELECCIONADOS", "SELECTED WORK")}</small>
+          <h2>{t("Proyectos", "Projects")}</h2>
+        </div>
+        <div class="row">
+          <label class="field">
+            <Search aria-hidden="true" size={17} />
+            <input
+              type="search"
+              id="query"
+              aria-label={t("Buscar proyecto", "Find project")}
+              placeholder={t("Buscar proyecto", "Find project")}
+            />
+          </label>
+          <select id="filter" aria-label={t("Tecnología", "Technology")}>
+            <option value="">
+              {t("Todas las tecnologías", "All technologies")}
+            </option>
+            {[...new Set(projects.flatMap((p) => p.tags))].sort().map((tag) => (
+              <option value={tag}>{tech(tag)}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <Gallery en={en} />
+      <div class="feedback">
+        <p id="count" role="status"></p>
+        <button id="resetFilters" hidden>
+          {t("Limpiar filtros", "Clear filters")}
+        </button>
+      </div>
+      <button class="btn" id="more" hidden>
+        {t("Ver los 15 proyectos", "View all 15 projects")}
+      </button>
+    </section>
+    <About en={en} />
+    <Guide en={en} />
+    <Technologies en={en} />
+    <Education en={en} role={role} />
+    <Labs en={en} />
+    <section id="contacto" class="split">
+      <div>
+        <small>06 / CONTACT</small>
+        <h2>{t("Hablemos", "Get in touch")}</h2>
+        <div class="row">
+          <a class="accent" href={"mailto:" + email}>
+            {email}
+          </a>
+          <button id="copy">{t("Copiar", "Copy")}</button>
+        </div>
+        <div class="row actions">
+          <a class="btn" href={linkedin}>
+            LinkedIn ↗
+          </a>
+          <a class="btn" href={github}>
+            GitHub ↗
+          </a>
+          <a class="btn" href="https://discord.com/users/222491467275436033">
+            Discord ↗
+          </a>
+        </div>
+      </div>
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        id="message"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <input hidden name="bot-field" />
+        <label>
+          {t("Nombre", "Name")}
+          <input name="name" maxlength="80" required autocomplete="name" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          {t("Mensaje", "Message")}
+          <textarea
+            rows="4"
+            name="message"
+            required
+            maxlength="2000"
+          ></textarea>
+        </label>
+        <button class="btn primary">
+          <Send aria-hidden="true" size={17} />
+          <span id="sendLabel">{t("Preparar correo", "Prepare email")}</span>
+        </button>
+        <p role="status">
+          {t(
+            "Revisá y enviá el mensaje desde tu aplicación de correo.",
+            "Review and send the message in your email app.",
+          )}
+        </p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap row">
+    © {new Date().getFullYear()} Alejo Rodríguez <button id="motion"></button>
+    <a href="#top">{t("Volver arriba", "Back to top")} ↑</a>
+  </footer>
+  <dialog id="palette" class="panel" aria-label={t("Acciones", "Actions")}>
+    <div class="row">
+      <input
+        id="commandSearch"
+        autofocus
+        placeholder={t(
+          "Buscar una acción o proyecto…",
+          "Find an action or project…",
+        )}
+        aria-label={t("Buscar", "Search")}
+      />
+      <button id="close" aria-label={t("Cerrar", "Close")}>
+        <X aria-hidden="true" />
+      </button>
+    </div>
+    <div id="results">
+      {[...nav, ["contacto", contact]].map(([id, label]) => (
+        <a href={"#" + id}>{label}</a>
+      ))}
+      <a href={cv} download>
+        CV ↓
+      </a>
+      <a href={en ? "/" : "/en/"}>{en ? "Español" : "English"}</a>
+      <button id="toggle"></button>
+      {projects.map((p, i) => (
+        <a href={i < 6 ? pathFor(p.slug, en) : p.url}>{p.title} ↗</a>
+      ))}
+    </div>
+  </dialog>
+  <script>
+    import "../scripts/home";
+  </script>
+</Layout>

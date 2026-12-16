@@ -1,0 +1,12 @@
+---
+import { featured } from "../../data/projects";
+import Case from "../../components/Case.astro";
+export function getStaticPaths() {
+  return featured.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+---
+
+<Case project={Astro.props.project} en={false} />

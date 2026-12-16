@@ -1,0 +1,230 @@
+---
+import Avatar from "./Avatar.astro";
+import { github } from "../data/projects";
+import {
+  Terminal,
+  Braces,
+  FileText,
+  Github,
+  ArrowUpRight,
+  RotateCcw,
+  CornerDownLeft,
+  Trash2,
+  MapPin,
+  Activity,
+  Pause,
+  Play,
+} from "lucide-astro";
+import "../styles/about.css";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, eng: string) => (en ? eng : es);
+const files = [
+  t("perfil.ts", "profile.ts"),
+  "stack.json",
+  t("intereses.md", "interests.md"),
+];
+const icons = [Braces, Braces, FileText];
+const panels = [
+  [
+    t(
+      "Ingeniero en Informática y desarrollador Full-Stack.",
+      "Computer engineer and full-stack developer.",
+    ),
+    t(
+      "Diseño aplicaciones web y APIs REST. Me gusta trabajar tanto en el backend como en la interfaz que usa la gente.",
+      "I design web apps and REST APIs. I enjoy working on both the backend and the interface people use.",
+    ),
+    t(
+      "Integro agentes de IA con herramientas y datos para automatizar tareas.",
+      "I connect AI agents to tools and data to automate tasks.",
+    ),
+  ],
+  [
+    "Frontend  →  React · Astro · TypeScript · Tailwind CSS",
+    "Backend   →  Node.js · Express · Python",
+    "Data      →  PostgreSQL · MySQL · MongoDB",
+    t(
+      "IA        →  Agentes · MCP · Automatización",
+      "AI        →  Agents · MCP · Automation",
+    ),
+  ],
+  [
+    t(
+      "Exploro cómo los agentes eligen herramientas y comparten contexto.",
+      "I explore how agents choose tools and share context.",
+    ),
+    t(
+      "En mi tiempo libre desarrollo videojuegos con Unity y Godot.",
+      "In my spare time I build games with Unity and Godot.",
+    ),
+    t(
+      "Idiomas  →  Español nativo · Inglés B2",
+      "Languages  →  Native Spanish · English B2",
+    ),
+  ],
+];
+---
+
+<section id="sobre_mi" aria-labelledby="about-title">
+  <small>02 / WHOAMI</small>
+  <h2 id="about-title">{t("Sobre mí", "About me")}</h2>
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="lights" aria-hidden="true">
+        <b></b>
+        <b></b>
+        <b></b>
+      </span>
+      <span>
+        alejo@alejor-dev <strong>~/{t("perfil", "profile")}</strong>
+      </span>
+      <button
+        id="studio-motion"
+        aria-label={t("Pausar animaciones", "Pause motion")}
+      >
+        <Pause size={15} aria-hidden="true" />
+        <Play size={15} aria-hidden="true" />
+      </button>
+    </div>
+    <aside class="identity">
+      <div class="portrait">
+        <Avatar />
+      </div>
+      <div class="identity-info">
+        <h3>Alejo Rodríguez</h3>
+        <a href={github} class="handle">
+          <Github size={16} aria-hidden="true" />
+          @Alejor-Dev <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <div class="place">
+          <MapPin size={15} aria-hidden="true" />
+          Tucumán, Argentina
+        </div>
+      </div>
+      <div id="gh-data">
+        <a class="gh-event" href={github + "?tab=overview"}>
+          <Activity size={16} aria-hidden="true" />
+          <span id="activity">
+            {t("Ver actividad en GitHub", "View GitHub activity")}
+          </span>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </aside>
+    <div class="workspace">
+      <div
+        class="files"
+        role="tablist"
+        aria-label={t("Archivos del perfil", "Profile files")}
+      >
+        {files.map((file, i) => {
+          const Icon = icons[i];
+          return (
+            <button
+              role="tab"
+              id={"file-" + i}
+              aria-controls={"page-" + i}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <Icon size={16} aria-hidden="true" />
+              {file}
+            </button>
+          );
+        })}
+      </div>
+      {panels.map((lines, i) => (
+        <div
+          id={"page-" + i}
+          tabindex="0"
+          class="file-content"
+          role="tabpanel"
+          aria-labelledby={"file-" + i}
+          hidden={i !== 0}
+        >
+          <div id={i === 0 ? "bio" : undefined}>
+            {lines.map((line, j) => (
+              <p data-line={j + 1}>{line}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="shell24">
+        <canvas id="rain" aria-hidden="true" hidden></canvas>
+        <div class="terminal-toolbar">
+          <span>
+            <Terminal size={17} aria-hidden="true" />
+            Terminal
+          </span>
+          <button
+            id="reboot"
+            aria-label={t("Repetir inicio", "Replay boot")}
+            title={t("Repetir inicio", "Replay boot")}
+          >
+            <RotateCcw size={16} aria-hidden="true" />
+          </button>
+          <button
+            data-run="clear"
+            aria-label={t("Limpiar terminal", "Clear terminal")}
+            title={t("Limpiar terminal", "Clear terminal")}
+          >
+            <Trash2 size={16} aria-hidden="true" />
+          </button>
+        </div>
+        <div
+          id="log"
+          role="log"
+          tabindex="0"
+          aria-label={t("Salida de la terminal", "Terminal output")}
+          aria-live="polite"
+        >
+          <div>~ $ whoami</div>
+          <div>Alejo Rodríguez · Full-Stack</div>
+        </div>
+        <form id="terminal">
+          <label for="command" aria-hidden="true">
+            ~ <b>$</b>
+          </label>
+          <input
+            id="command"
+            name="command"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="60"
+            aria-label={t("Comando", "Command")}
+            aria-describedby="keytips"
+            placeholder={t("Escribí help…", "Type help…")}
+          />
+          <button aria-label={t("Ejecutar", "Run")}>
+            <CornerDownLeft size={18} aria-hidden="true" />
+          </button>
+        </form>
+        <div class="shortcuts">
+          {["help", "about", "skills", "projects", "stats", "matrix"].map(
+            (cmd) => (
+              <button
+                data-run={cmd}
+                aria-pressed={cmd === "matrix" ? "false" : undefined}
+              >
+                {cmd}
+              </button>
+            ),
+          )}
+        </div>
+      </div>
+    </div>
+    <div class="studio-footer">
+      <span id="keytips">
+        {t("Tab completa · ↑ ↓ historial", "Tab completes · ↑ ↓ history")}
+      </span>
+      <a href="#contacto">
+        {t("Hablemos", "Get in touch")}
+        <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
