@@ -10,7 +10,14 @@ import Social_icons from "./Social_icons.astro";
 import Github from "../icons/Social/Github.astro";
 import Link from "../icons/Social/Link.astro";
 
+import { Terminal } from "lucide-astro";
+
 const TAGS = {
+  Python: {
+    name: "Python",
+    class: "bg-[#235a97] text-white",
+    icon: Terminal,
+  },
   Html: {
     name: "Html",
     class: "bg-[#963419] text-white",
@@ -116,12 +123,12 @@ const PROJECTS = [
     tags: [TAGS.React, TAGS.Js, TAGS.Tailwind],
   },
   {
-    title: "CV-Perfecto AR",
+    title: "Job Radar",
     description:
-      "SaaS con IA para optimizar currículums y perfiles de LinkedIn para filtros ATS, adaptado al mercado laboral argentino.",
-    github: "https://github.com/Alejor-Dev/Proyect-CV-IA",
-    image: "/projects/cv-perfecto.png",
-    tags: [TAGS.React, TAGS.Js, TAGS.Tailwind],
+      "Proyecto en equipo que filtra ofertas de empleo, descarta duplicados y prepara un informe diario.",
+    github: "https://github.com/Alejor-Dev/job-radar",
+    image: "/projects/job-radar.png",
+    tags: [TAGS.Python],
   },
   {
     title: "Remote Control HUB",

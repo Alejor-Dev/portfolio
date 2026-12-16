@@ -29,12 +29,12 @@ export const stories: Record<string, [string, string, string, string, string]> =
       "Explorar el globo|Activar una capa|Consultar señales públicas",
       "Explore the globe|Enable a layer|Inspect public signals",
     ],
-    "proyect-cv-ia": [
-      "#d396ff",
-      "Empleo",
-      "Careers",
-      "Revisar el CV|Identificar habilidades|Ajustar el perfil",
-      "Review résumé|Identify skills|Refine profile",
+    "job-radar": [
+      "#61f5c8",
+      "Búsqueda laboral",
+      "Job search",
+      "Consultar portales|Filtrar vacantes|Revisar postulaciones",
+      "Check job boards|Filter openings|Review applications",
     ],
     "remote-control-hub": [
       "#60e3ff",

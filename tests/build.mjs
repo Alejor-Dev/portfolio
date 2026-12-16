@@ -7,6 +7,11 @@ function verify(route, lang, visited = new Set()) {
   visited.add(route);
   const html = readFileSync(join("dist", route, "index.html"), "utf8");
   assert.ok(html.includes('lang="' + lang + '"'), route);
+  assert.doesNotMatch(html, /proyect-cv-ia|project-cv\.ia|cv-perfecto/i);
+  if (route.endsWith("/job-radar/")) {
+    assert.ok(html.includes('href="https://github.com/Alejor-Dev/job-radar"'));
+    assert.ok(html.includes("/previews/job-radar-960.webp"));
+  }
   for (const [, path] of html.matchAll(/(?:src|href)="(\/[^"?#]*)/g)) {
     const local = join("dist", decodeURIComponent(path));
     assert.ok(existsSync(local), path);
@@ -91,5 +96,7 @@ function verify(route, lang, visited = new Set()) {
 }
 const visited = new Set();
 verify("/", "es", visited);
+for (const route of ["/proyectos/job-radar/", "/en/projects/job-radar/"])
+  assert.ok(visited.has(route), route);
 assert.ok(visited.size >= 14);
 console.log("Validated local links and assets across", visited.size, "pages.");

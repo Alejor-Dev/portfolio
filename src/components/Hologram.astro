@@ -171,29 +171,27 @@ const id = "glass-" + slug;
         ))}
       </>
     )}
-    {slug === "proyect-cv-ia" && (
-      <>
-        <g transform="skewY(-10) translate(0 14)">
-          <path d="M49 22h70l25 24v100H49Z" stroke-width="2.5" />
-          <path d="M119 22v25h25" />
-          <circle cx="76" cy="60" r="10" />
-          <path d="M61 86q15-29 30 0Z" />
-          <path
-            d="M101 64h27M101 76h17M65 100h57M65 113h45M65 126h28"
-            stroke-width="4"
-          />
-          <path class="scan" d="M38 42h116" stroke="#83faff" stroke-width="3" />
+    {slug === "job-radar" && (
+      <g transform="translate(98 83)">
+        <circle r="65" fill="#081c31" stroke-width="3" />
+        <circle r="59" fill="none" stroke-dasharray="1 6" />
+        <circle r="44" fill="none" opacity=".6" />
+        <circle r="27" fill="none" opacity=".6" />
+        <path d="M-60 0H60M0-60V60" opacity=".4" />
+        <path class="sweep" d="M0 0V-58A58 58 0 0 1 51-28Z" fill="currentColor" fill-opacity=".3" />
+        <g class="pulse" fill="white">
+          <circle cx="-34" cy="-27" r="4" />
+          <circle cx="32" cy="-19" r="4" />
+          <circle cx="-19" cy="34" r="3" />
         </g>
-        <circle cx="142" cy="116" r="25" stroke="#64ffff" fill="#103957" />
-        <path
-          class="check"
-          pathLength="1"
-          d="M130 116l8 8 16-18"
-          stroke="#68ffff"
-          stroke-width="5"
-          fill="none"
-        />
-      </>
+        <g stroke-width="3">
+          <path d="M-11-12V-18H11V-12" fill="none" />
+          <rect x="-23" y="-12" width="46" height="32" rx="5" fill="#103454" />
+          <path d="M-23-3Q0 11 23-3M0 1V8" fill="none" />
+        </g>
+        <circle cx="45" cy="39" r="19" fill="#103454" />
+        <path class="check" pathLength="1" d="M36 39l6 6 12-13" stroke="white" stroke-width="4" fill="none" />
+      </g>
     )}
     {slug === "remote-control-hub" && (
       <>
