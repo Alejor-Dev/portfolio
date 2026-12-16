@@ -6,6 +6,12 @@ import { github, linkedin, email, projects, pathFor } from "../data/projects";
 import { CERTIFICATES } from "../data/certificates";
 import {
   CodeXml,
+  Pause,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronDown,
   ArrowUpRight,
   ArrowRight,
   MapPin,
@@ -98,9 +104,10 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
     {t("Saltar al contenido", "Skip to content")}
   </a>
   <div id="top"></div>
+  <div id="progress" aria-hidden="true"></div>
   <header class="wrap">
     <a class="brand" href="#top">
-      <CodeXml size={29} />
+      <CodeXml aria-hidden="true" size={29} />
       Alejor<span>.dev</span>
     </a>
     <nav id="nav">
@@ -113,7 +120,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
     </nav>
     <div class="row">
       <button id="search" aria-label={t("Buscar", "Search")}>
-        <Search size={18} />
+        <Search aria-hidden="true" size={18} />
         <kbd>Ctrl K</kbd>
       </button>
       <a id="language" href={en ? "/" : "/en/"}>
@@ -121,7 +128,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
       </a>
       <a class="btn small" href="#contacto">
         {contact}
-        <ArrowUpRight size={16} />
+        <ArrowUpRight aria-hidden="true" size={16} />
       </a>
       <button
         id="menu"
@@ -129,7 +136,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         aria-expanded="false"
         aria-label={en ? "Menu" : "Menú"}
       >
-        <Menu />
+        <Menu aria-hidden="true" />
       </button>
     </div>
   </header>
@@ -143,8 +150,8 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         <h1>
           Alejo <span>Rodríguez</span>
         </h1>
-        <h2>{role}</h2>
-        <div class="type">
+        <p class="occupation">{role}</p>
+        <div class="type" aria-hidden="true">
           <span>&gt;</span> <span id="role">Backend & APIs</span>
           <b>_</b>
         </div>
@@ -157,41 +164,47 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         <div class="row actions">
           <a href="#proyectos" class="btn primary">
             {t("Ver proyectos", "View projects")}
-            <ArrowRight size={18} />
+            <ArrowRight aria-hidden="true" size={18} />
           </a>
           <a href={cv} download class="btn" id="cv">
-            <Download size={17} />
+            <Download aria-hidden="true" size={17} />
             {t("Descargar CV", "Download CV")}
           </a>
         </div>
         <div class="row social">
           <a href={github} aria-label="GitHub">
-            <Github size={21} />
+            <Github aria-hidden="true" size={21} />
           </a>
           <a href={linkedin} aria-label="LinkedIn">
-            <Linkedin size={21} />
+            <Linkedin aria-hidden="true" size={21} />
           </a>
           <a href={"mailto:" + email} aria-label="Email">
-            <Mail size={21} />
+            <Mail aria-hidden="true" size={21} />
           </a>
           <small class="row">
-            <MapPin size={15} /> Tucumán, Argentina
+            <MapPin aria-hidden="true" size={15} /> Tucumán, Argentina
           </small>
         </div>
       </div>
-      <div id="art">
-        <Device />
+      <div class="scene">
+        <div id="art">
+          <Device />
+        </div>
+        <button id="pause" aria-label={t("Pausar animaciones", "Pause motion")}>
+          <Pause aria-hidden="true" size={15} />
+          <Play aria-hidden="true" size={15} />
+        </button>
       </div>
     </section>
     <section id="proyectos">
       <div class="heading">
         <div>
-          <small>01 / PORTFOLIO</small>
+          <small>01 / {t("TRABAJOS SELECCIONADOS", "SELECTED WORK")}</small>
           <h2>{t("Proyectos", "Projects")}</h2>
         </div>
         <div class="row">
           <label class="field">
-            <Search size={17} />
+            <Search aria-hidden="true" size={17} />
             <input
               type="search"
               id="query"
@@ -219,32 +232,55 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
                     loading="lazy"
                     width="720"
                     height="405"
-                    src={p.image}
+                    src={p.preview ? p.preview + "-960.webp" : p.image}
+                    srcset={
+                      p.preview
+                        ? p.preview +
+                          "-480.webp 480w, " +
+                          p.preview +
+                          "-960.webp 960w"
+                        : undefined
+                    }
+                    sizes="(max-width:600px) 92vw, (max-width:1080px) 45vw, 380px"
                     alt=""
                   />
                 ) : i === 3 ? (
-                  <Globe size={90} />
+                  <Globe aria-hidden="true" size={90} />
                 ) : (
-                  <Database size={90} />
+                  <Database aria-hidden="true" size={90} />
                 )}
               </div>
               <div class="pad">
-                <h3>
-                  {p.title}
-                  {i < 6 ? <ArrowRight /> : <ArrowUpRight />}
-                </h3>
+                <h3>{p.title}</h3>
                 <p>{p.summary[l]}</p>
                 <div class="row">
                   {p.tags.map((tag) => (
                     <span>{tech(tag)}</span>
                   ))}
                 </div>
+                <div class="project-action">
+                  {i < 6
+                    ? t("Explorar proyecto", "Explore project")
+                    : p.url.includes("github.com")
+                      ? "GitHub"
+                      : t("Visitar sitio", "Visit site")}
+                  {i < 6 ? (
+                    <ArrowRight aria-hidden="true" size={17} />
+                  ) : (
+                    <ArrowUpRight aria-hidden="true" size={17} />
+                  )}
+                </div>
               </div>
             </a>
           </article>
         ))}
       </div>
-      <p id="count" role="status"></p>
+      <div class="feedback">
+        <p id="count" role="status"></p>
+        <button id="resetFilters" hidden>
+          {t("Limpiar filtros", "Clear filters")}
+        </button>
+      </div>
       <button class="btn" id="more" hidden>
         {t("Ver los 15 proyectos", "View all 15 projects")}
       </button>
@@ -266,12 +302,13 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
           )}
         </p>
         <a class="row accent" href="#contacto">
-          {t("Hablemos", "Get in touch")} <ArrowUpRight size={18} />
+          {t("Hablemos", "Get in touch")}{" "}
+          <ArrowUpRight aria-hidden="true" size={18} />
         </a>
       </div>
       <div class="panel console">
         <div class="bar row">
-          <Terminal size={18} />
+          <Terminal aria-hidden="true" size={18} />
           alejo@portfolio ~
         </div>
         <pre
@@ -290,7 +327,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
             />
           </label>
           <button aria-label="Enter">
-            <ArrowRight size={18} />
+            <ArrowRight aria-hidden="true" size={18} />
           </button>
         </form>
         <div class="row">
@@ -321,7 +358,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         ))}
       </div>
       <div class="row activity">
-        <Github />
+        <Github aria-hidden="true" />
         <a href={github}>@Alejor-Dev ↗</a>
         <span id="activity"></span>
       </div>
@@ -406,12 +443,40 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
           )}
         </p>
         <button class="btn" id="launch">
-          <Box size={18} />
+          <Box aria-hidden="true" size={18} />
           {t("Iniciar simulación", "Launch simulation")}
         </button>
       </div>
-      <div class="panel" id="lab">
-        <Box size={84} />
+      <div>
+        <div class="panel" id="lab">
+          <Box aria-hidden="true" size={84} />
+        </div>
+        <div class="row" id="rotate" hidden>
+          <button
+            aria-label={t("Girar a la izquierda", "Rotate left")}
+            data-direction="ArrowLeft"
+          >
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <button
+            aria-label={t("Girar hacia arriba", "Rotate up")}
+            data-direction="ArrowUp"
+          >
+            <ChevronUp aria-hidden="true" />
+          </button>
+          <button
+            aria-label={t("Girar hacia abajo", "Rotate down")}
+            data-direction="ArrowDown"
+          >
+            <ChevronDown aria-hidden="true" />
+          </button>
+          <button
+            aria-label={t("Girar a la derecha", "Rotate right")}
+            data-direction="ArrowRight"
+          >
+            <ChevronRight aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
     <section id="contacto" class="split">
@@ -463,7 +528,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
           ></textarea>
         </label>
         <button class="btn primary">
-          <Send size={17} />
+          <Send aria-hidden="true" size={17} />
           <span id="sendLabel">{t("Preparar correo", "Prepare email")}</span>
         </button>
         <p role="status">
@@ -491,7 +556,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
         aria-label={t("Buscar", "Search")}
       />
       <button id="close" aria-label={t("Cerrar", "Close")}>
-        <X />
+        <X aria-hidden="true" />
       </button>
     </div>
     <div id="results">

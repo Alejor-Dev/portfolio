@@ -56,6 +56,26 @@ const chips = [
     </pattern>
   </defs>
   <g mask="url(#vignette)">
+    <g transform="rotate(-19 325 255)" stroke="url(#edge)">
+      <ellipse cx="325" cy="255" rx="295" ry="145" stroke-opacity=".36" />
+      <ellipse
+        cx="325"
+        cy="255"
+        rx="305"
+        ry="154"
+        stroke-opacity=".18"
+        stroke-dasharray="3 7"
+      />
+      {[0.3, 1.18, 2.75, 3.58, 4.82, 5.62].map((angle, i) => (
+        <circle
+          class="node"
+          cx={325 + 295 * Math.cos(angle)}
+          cy={255 + 145 * Math.sin(angle)}
+          r={i % 2 ? 3 : 4}
+          fill={i % 2 ? "#7affff" : "#d0adff"}
+        />
+      ))}
+    </g>
     <path fill="url(#grid)" d="M0 0H650V510H0z" />
     {wires.map((d, i) => (
       <g>
@@ -88,7 +108,7 @@ const chips = [
         rx="22"
         fill="url(#glass)"
         stroke="url(#edge)"
-        opacity={0.4 + i * 0.18}
+        opacity={0.5 + i * 0.16}
         stroke-width="2"
       />
     ))}
@@ -220,6 +240,9 @@ const chips = [
   ))}
 </svg>
 <style>
+  .node {
+    filter: drop-shadow(0 0 5px #63ecff);
+  }
   .device {
     width: 100%;
     filter: drop-shadow(0 12px 32px #3262f53d);

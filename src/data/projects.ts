@@ -140,6 +140,10 @@ export const projects = [
   slug: repo.split("/").pop()!.toLowerCase(),
   url: repo.startsWith("https") ? repo : github + "/" + repo,
   image: file ? "/projects/" + file : "",
+  preview:
+    file && !file.endsWith(".svg")
+      ? "/previews/" + repo.split("/").pop()!.toLowerCase()
+      : "",
   tags: tech.split(","),
   summary: [es, en],
   detail: [detail, more],

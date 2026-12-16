@@ -50,15 +50,23 @@ export function launch(host: HTMLElement, still: () => boolean) {
       renderer.render(scene, camera);
     }
   };
+  const rotate = (key: string) => {
+    group.rotation.y +=
+      key === "ArrowLeft" ? -0.15 : key === "ArrowRight" ? 0.15 : 0;
+    group.rotation.x +=
+      key === "ArrowUp" ? -0.15 : key === "ArrowDown" ? 0.15 : 0;
+    renderer.render(scene, camera);
+  };
   canvas.onkeydown = (e) => {
     if (!e.key.startsWith("Arrow")) return;
     e.preventDefault();
-    group.rotation.y +=
-      e.key === "ArrowLeft" ? -0.15 : e.key === "ArrowRight" ? 0.15 : 0;
-    group.rotation.x +=
-      e.key === "ArrowUp" ? -0.15 : e.key === "ArrowDown" ? 0.15 : 0;
-    renderer.render(scene, camera);
+    rotate(e.key);
   };
+  const controls = document.getElementById("rotate")!;
+  controls.hidden = false;
+  controls
+    .querySelectorAll("button")
+    .forEach((btn) => (btn.onclick = () => rotate(btn.dataset.direction!)));
   let last = 0;
   renderer.setAnimationLoop((time) => {
     if (!visible || still() || time - last < 32) return;

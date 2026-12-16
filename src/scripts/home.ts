@@ -15,12 +15,28 @@ function nav(open: boolean) {
   get("nav").classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
 }
-menu.onclick = () => nav(!get("nav").classList.contains("open"));
+menu.onclick = () => {
+  const opening = menu.getAttribute("aria-expanded") !== "true";
+  nav(opening);
+  if (opening) links[0].focus();
+};
+get("nav").addEventListener("focusout", (e) => {
+  if (
+    e.relatedTarget instanceof Node &&
+    !get("nav").contains(e.relatedTarget) &&
+    e.relatedTarget !== menu
+  )
+    nav(false);
+});
 document.addEventListener("click", (e) => {
   if (!menu.contains(e.target as Node)) nav(false);
 });
 const links = all("nav a");
 function active() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  get("progress").style.transform =
+    "scaleX(" + Math.min(1, Math.max(0, scrollY / Math.max(1, max))) + ")";
+
   const current = links
     .filter(
       (a) =>
@@ -34,7 +50,17 @@ function active() {
   );
 }
 active();
-window.addEventListener("scroll", active, { passive: true });
+let scheduled = false;
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => {
+    active();
+    scheduled = false;
+  });
+}
+window.addEventListener("scroll", schedule, { passive: true });
+new ResizeObserver(schedule).observe(document.body);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = localStorage.getItem("still") === "true";
 const still = () => paused || reduce.matches;
@@ -53,6 +79,11 @@ function motion() {
       motion();
     };
   }
+  const pause = get("pause");
+  pause.hidden = reduce.matches;
+  pause.setAttribute("aria-label", get("motion").textContent!);
+  pause.title = get("motion").textContent!;
+  pause.onclick = () => get("motion").click();
   if (still()) get("art").style.transform = "";
 }
 motion();
@@ -64,8 +95,18 @@ const roles = [
   "AI Agents & MCP",
 ];
 let index = 0;
+let inView = true;
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  get("art").classList.toggle("offscreen", !inView);
+}).observe(get("art"));
 setInterval(() => {
-  if (!still() && !document.hidden)
+  if (
+    !still() &&
+    !document.hidden &&
+    inView &&
+    !document.querySelector(".hero:focus-within")
+  )
     get("role").textContent = roles[++index % roles.length];
 }, 3200);
 const art = get("art");
@@ -103,10 +144,23 @@ function update() {
         "Ver los " + cards.length + " proyectos",
         "View all " + cards.length + " projects",
       );
-  get("count").textContent = more.hidden
-    ? count + " " + t("resultados", "results")
-    : "";
+  get("resetFilters").hidden = !more.hidden;
+  get("count").textContent =
+    count === 0
+      ? t(
+          "Sin coincidencias. Probá con otra tecnología.",
+          "No matches. Try another technology.",
+        )
+      : more.hidden
+        ? count + " " + t("resultados", "results")
+        : "";
 }
+get("resetFilters").onclick = () => {
+  query.value = "";
+  filter.value = "";
+  update();
+  query.focus();
+};
 query.oninput = filter.onchange = update;
 more.onclick = () => {
   expanded = !expanded;
@@ -126,7 +180,7 @@ all("[data-tech]").forEach(
 update();
 const provider = get<HTMLSelectElement>("provider");
 provider.onchange = () =>
-  all("details").forEach(
+  all("details[data-provider]").forEach(
     (d) =>
       (d.hidden = !!provider.value && d.dataset.provider !== provider.value),
   );
@@ -154,7 +208,10 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     palette.open ? palette.close() : get("search").click();
   }
-  if (e.key === "Escape") nav(false);
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    nav(false);
+    menu.focus();
+  }
 });
 const log = get("log"),
   help = log.innerText.split("$ help").pop();
@@ -309,6 +366,7 @@ observer.observe(get("activity").parentElement!);
 get("launch").onclick = async () => {
   const button = get<HTMLButtonElement>("launch");
   button.disabled = true;
+  button.textContent = t("Cargando…", "Loading…");
   try {
     const { launch } = await import("./lab");
     launch(get("lab"), still);
