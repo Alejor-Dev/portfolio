@@ -59,7 +59,28 @@ function verify(route, lang, visited = new Set()) {
     assert.equal(new Set(illustrations.map((m) => m[1])).size, cards);
     for (const [, path] of html.matchAll(/data-picture="(\/[^"]+)"/g))
       assert.ok(existsSync(join("dist", path)), path);
-    assert.ok((html.match(/data-provider=/g) || []).length >= 15);
+    const courses = [
+      ...html.matchAll(
+        /<article [^>]*data-provider="([^"]+)"[^>]*data-access="(public|email)"[^>]*>([\s\S]*?)<\/article>/g,
+      ),
+    ];
+    assert.ok(courses.length >= 15);
+    assert.ok(new Set(courses.map((m) => m[1])).size >= 8);
+    for (const [, , access, body] of courses) {
+      assert.match(
+        body,
+        access === "public"
+          ? /href="https:\/\//
+          : /href="mailto:[^"]+\?subject=.+"/,
+      );
+    }
+    assert.ok(
+      html.includes(
+        lang === "en"
+          ? "Introduction to Web Programming</h3>"
+          : "Introducción a la Programación Web</h3>",
+      ),
+    );
   }
 }
 const visited = new Set();

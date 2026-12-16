@@ -1,4 +1,4 @@
-# Alejor-Dev · Portfolio 2.5
+# Alejor-Dev · Portfolio 2.6
 
 La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada carga una laptop de Three.js con editor animado y partículas. Conserva la ilustración SVG si falta WebGL o se solicita movimiento reducido o ahorro de datos. El laboratorio comparte Three.js y carga su simulación bajo demanda.
 
@@ -11,7 +11,7 @@ Con Node.js 22 o 24, ejecutá `npm ci` y luego `npm run dev`. Las rutas de inici
 La sección Tecnologías permite explorar 50 herramientas por especialidad en cuadrícula o mapa. El mapa muestra hasta seis herramientas del filtro actual que comparten proyectos según las etiquetas de `src/data/projects.ts`. Cuando no hay coincidencias, conecta herramientas de la misma especialidad. Los iconos de Simple Icons se generan durante la compilación.
 
 - Los primeros seis elementos de `src/data/projects.ts` generan páginas individuales en ambos idiomas.
-- Las credenciales se editan en `src/data/certificates.ts`. Los PDF bilingües están en `public/`.
+- Las credenciales se editan en `src/data/certificates.ts`. Cada título y descripción incluye español e inglés, en ese orden. Si el enlace es `null`, se ofrece solicitar la credencial por correo. El buscador admite ambos idiomas y se combina con los filtros de institución y acceso. Los PDF bilingües están en `public/`.
 - Ctrl o Cmd + K abre la búsqueda. La terminal acepta comandos predefinidos. La guía consulta el contenido local sin enviar preguntas a terceros.
 - El perfil y los eventos públicos de GitHub se consultan al acercarse a «Sobre mí». La caché dura 15 minutos por pestaña. El enlace sigue disponible si falla la API.
 

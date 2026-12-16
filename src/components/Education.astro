@@ -1,0 +1,347 @@
+---
+import {
+  GraduationCap,
+  University,
+  CodeXml,
+  Languages,
+  Search,
+  ArrowUpRight,
+  Mail,
+  X,
+  Award,
+} from "lucide-astro";
+import { CERTIFICATES } from "../data/certificates";
+import { email } from "../data/projects";
+interface Props {
+  en: boolean;
+  role: string;
+}
+const { en, role } = Astro.props;
+const t = (es: string, eng: string) => (en ? eng : es);
+const lang = en ? 1 : 0;
+const path = [
+  {
+    name: "UNT · FACET",
+    degree: t("Ingeniería en Informática", "Computer Engineering"),
+    Icon: GraduationCap,
+    color: "#5ce7ff",
+  },
+  {
+    name: "UTN",
+    degree: t("Ingeniería en Sistemas", "Systems Engineering"),
+    Icon: University,
+    color: "#88afff",
+  },
+  { name: "RollingCode School", degree: role, Icon: CodeXml, color: "#bca0ff" },
+  {
+    name: "Aticana",
+    degree: t("Inglés B2", "English B2"),
+    Icon: Languages,
+    color: "#ff97cf",
+  },
+];
+const providers = [...new Set(CERTIFICATES.map((c) => c.provider))].sort();
+---
+
+<section id="certificados">
+  <small>04 / BACKGROUND</small>
+  <h2>{t("Formación y certificados", "Education & certificates")}</h2>
+  <div class="edu-path">
+    {path.map(({ name, degree, Icon, color }) => (
+      <div style={"--tone:" + color}>
+        <span>
+          <Icon size={24} />
+        </span>
+        <div>
+          <h3>{name}</h3>
+          <p>{degree}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div id="cert-controls">
+    <label class="field">
+      <Search size={18} />
+      <input
+        type="search"
+        id="cert-query"
+        aria-label={t("Buscar certificados", "Search certificates")}
+        placeholder={t("Buscar por curso o tema", "Search by course or topic")}
+      />
+    </label>
+    <select id="provider" aria-label={t("Institución", "Provider")}>
+      <option value="">{t("Todas las instituciones", "All providers")}</option>
+      {providers.map((name) => (
+        <option>{name}</option>
+      ))}
+    </select>
+    <select id="cert-access" aria-label={t("Acceso", "Access")}>
+      <option value="">{t("Todos los accesos", "All access types")}</option>
+      <option value="public">{t("Enlace público", "Public link")}</option>
+      <option value="email">{t("Por correo", "By email")}</option>
+    </select>
+  </div>
+  <div class="edu-result">
+    <span id="cert-status" role="status"></span>
+    <button id="cert-reset" hidden>
+      <X size={15} />
+      {t("Limpiar filtros", "Clear filters")}
+    </button>
+  </div>
+  <div id="cert-list">
+    {CERTIFICATES.map(({ title, description, provider, logo, link }) => {
+      const action = link
+        ? t("Ver certificado", "View certificate")
+        : t("Solicitar por correo", "Request by email");
+      const subject =
+        t("Solicitud de certificado", "Certificate request") +
+        " · " +
+        title[0] +
+        " — " +
+        provider;
+      return (
+        <article
+          data-provider={provider}
+          data-access={link ? "public" : "email"}
+          data-keywords={[...title, ...description, provider].join(" ")}
+        >
+          <div class="issuer">
+            <img src={logo} width="40" height="40" loading="lazy" alt="" />
+            {provider}
+            <Award class="seal" size={58} aria-hidden="true" />
+          </div>
+          <h3>{title[lang]}</h3>
+          <p>{description[lang]}</p>
+          <a
+            href={
+              link ||
+              "mailto:" + email + "?subject=" + encodeURIComponent(subject)
+            }
+            aria-label={action + " · " + title[lang]}
+            target={link ? "_blank" : undefined}
+            rel={link ? "noopener noreferrer" : undefined}
+          >
+            {action}
+            {link ? <ArrowUpRight size={17} /> : <Mail size={16} />}
+          </a>
+        </article>
+      );
+    })}
+  </div>
+  <button id="cert-more" class="btn" aria-controls="cert-list" hidden></button>
+</section>
+<style>
+  .edu-path,
+  #cert-controls,
+  #cert-list {
+    display: grid;
+    gap: 16px;
+  }
+  .edu-path {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 36px;
+  }
+  .edu-path > div {
+    position: relative;
+  }
+  .edu-path > div:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: 68px;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--tone), #30426a);
+    opacity: 0.62;
+  }
+  .edu-path span {
+    display: grid;
+    place-items: center;
+    width: 51px;
+    height: 51px;
+    border-radius: 16px;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--tone) 23%, #0a1331),
+      #080e21
+    );
+    border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+    box-shadow:
+      0 5px 22px color-mix(in srgb, var(--tone) 10%, transparent),
+      inset 0 1px 5px #ffffff20;
+    color: var(--tone);
+    margin-bottom: 15px;
+  }
+  #certificados h3 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  #certificados p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 6px 0 0;
+  }
+  #cert-controls {
+    grid-template-columns: 1.5fr 1fr 0.8fr;
+    scroll-margin-top: 110px;
+  }
+  #cert-controls input {
+    width: 100%;
+  }
+  #cert-controls label:focus-within {
+    border-color: var(--cyan);
+  }
+  .edu-result,
+  .issuer,
+  #cert-reset,
+  #cert-list a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .edu-result {
+    justify-content: space-between;
+    min-height: 52px;
+    font: 12px var(--mono);
+    color: var(--muted);
+  }
+  #cert-reset {
+    color: var(--cyan);
+    flex: none;
+  }
+  #cert-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #cert-list article {
+    --tone: var(--cyan);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--edge);
+    border-radius: 18px;
+    padding: 20px 22px 9px;
+    background:
+      radial-gradient(
+        ellipse at 100% 0%,
+        color-mix(in srgb, var(--tone) 11%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(140deg, #0e1a36, #090f23);
+    transition:
+      border-color 0.25s,
+      transform 0.25s;
+  }
+  #cert-list article[data-access="email"] {
+    --tone: #bba4ff;
+  }
+  #cert-list article:is(:hover, :focus-within) {
+    border-color: var(--tone);
+    transform: translateY(-3px);
+  }
+  .issuer {
+    font: 12px var(--mono);
+    color: #c0cfe7;
+    margin-bottom: 17px;
+    padding-right: 44px;
+  }
+  .issuer img {
+    flex: none;
+    object-fit: contain;
+    background: #f8faff;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+  }
+  .issuer :global(.seal) {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    opacity: 0.2;
+    color: var(--tone);
+    transform: rotate(14deg);
+    z-index: -1;
+  }
+  #cert-list p {
+    margin-bottom: 18px;
+  }
+  #cert-list a {
+    margin-top: auto;
+    min-height: 46px;
+    border-top: 1px solid var(--edge);
+    color: var(--tone);
+    font-size: 14px;
+    font-weight: 550;
+    justify-content: space-between;
+  }
+  #cert-more {
+    margin: 22px auto 0;
+    display: flex;
+  }
+  @media (max-width: 950px) {
+    #cert-list,
+    .edu-path {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .edu-path > div:nth-child(2):after {
+      display: none;
+    }
+    #cert-controls {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    #cert-controls label {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 620px) {
+    .edu-path,
+    #cert-list {
+      grid-template-columns: 1fr;
+    }
+    .edu-path > div {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .edu-path span {
+      margin: 0;
+      flex: none;
+    }
+    .edu-path > div:not(:last-child)::after {
+      display: block;
+      top: 100%;
+      left: 25px;
+      width: 1px;
+      height: 16px;
+    }
+    .edu-path {
+      margin-bottom: 24px;
+    }
+    #certificados h3 {
+      font-size: 18px;
+    }
+    #certificados .edu-path p {
+      margin: 2px 0 0;
+    }
+    #cert-controls select {
+      width: 100%;
+      font-size: 13px;
+      padding: 10px 6px;
+    }
+    #cert-controls input {
+      font-size: 16px;
+    }
+    .edu-result {
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 500px) {
+    #cert-controls {
+      grid-template-columns: 100%;
+    }
+  }
+</style>

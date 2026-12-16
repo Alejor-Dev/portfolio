@@ -213,11 +213,66 @@ setupStack((tag) => {
 });
 update();
 const provider = get<HTMLSelectElement>("provider");
-provider.onchange = () =>
-  all("details[data-provider]").forEach(
-    (d) =>
-      (d.hidden = !!provider.value && d.dataset.provider !== provider.value),
-  );
+const availability = get<HTMLSelectElement>("cert-access");
+const course = get<HTMLInputElement>("cert-query");
+const certificates = all("[data-provider]");
+const showAll = get<HTMLButtonElement>("cert-more");
+const resetCerts = get<HTMLButtonElement>("cert-reset");
+const certificateIndex = certificates.map((card) =>
+  clean(card.dataset.keywords || ""),
+);
+function displayCertificates(expanded = false) {
+  const terms = clean(course.value).split(/\s+/);
+  let count = 0;
+  certificates.forEach((card, i) => {
+    const match =
+      (!provider.value || card.dataset.provider === provider.value) &&
+      (!availability.value || card.dataset.access === availability.value) &&
+      terms.every((term) => certificateIndex[i].includes(term));
+    if (match) count++;
+    card.hidden = !match || (!expanded && count > 6);
+  });
+  get("cert-status").textContent =
+    count === 1
+      ? t("1 certificado", "1 certificate")
+      : count
+        ? t(
+            `${expanded ? count : Math.min(6, count)} de ${count} certificados`,
+            `${expanded ? count : Math.min(6, count)} of ${count} certificates`,
+          )
+        : t(
+            "No hay coincidencias. Probá con otro tema o institución.",
+            "No matches. Try another topic or provider.",
+          );
+  resetCerts.hidden = !(provider.value || availability.value || course.value);
+  showAll.hidden = count <= 6;
+  showAll.setAttribute("aria-expanded", String(expanded));
+  showAll.textContent = expanded
+    ? t("Mostrar menos", "Show fewer")
+    : t(`Ver los ${count} certificados`, `Show all ${count} certificates`);
+}
+course.oninput =
+  provider.onchange =
+  availability.onchange =
+    () => displayCertificates();
+resetCerts.onclick = () => {
+  course.value = provider.value = availability.value = "";
+  displayCertificates();
+  course.focus();
+};
+showAll.onclick = () => {
+  const expand = showAll.getAttribute("aria-expanded") !== "true";
+  displayCertificates(expand);
+  if (expand) {
+    const firstNew = certificates.filter((c) => !c.hidden)[6];
+    firstNew.querySelector("a")?.focus({ preventScroll: true });
+    firstNew.scrollIntoView({ block: "nearest" });
+  } else {
+    course.focus({ preventScroll: true });
+    get("cert-controls").scrollIntoView();
+  }
+};
+displayCertificates();
 const palette = get<HTMLDialogElement>("palette"),
   search = get<HTMLInputElement>("commandSearch");
 const actions = all("#results>*");
@@ -359,10 +414,12 @@ const sources = [
   },
   {
     title: t("Formación", "Education"),
-    text: all(".timeline>div")
+    text: all(".edu-path>div")
       .map((el) => el.innerText.replace(/\n/g, " "))
       .join(" · "),
-    keys: "estudio formacion ingles english education certificados certificates",
+    keys:
+      "estudio formacion ingles english education certificados certificates " +
+      certificateIndex.join(" "),
     href: "#certificados",
   },
   {

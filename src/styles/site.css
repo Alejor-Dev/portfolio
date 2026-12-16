@@ -327,28 +327,8 @@ select {
   flex: 1;
   min-width: 0;
 }
-.timeline {
-  border-left: 1px solid #3d5181;
-  padding-left: 28px;
-}
-.timeline h3:before {
-  content: "";
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  border-radius: 100%;
-  background: var(--cyan);
-  box-shadow: 0 0 14px #36d6ff;
-  margin: 8px 0 0 -34px;
-}
-.timeline p,
 details p {
   margin: 4px 0 22px;
-}
-.certs {
-  height: 350px;
-  overflow: auto;
-  margin-top: 12px;
 }
 details {
   border-bottom: 1px solid var(--edge);
@@ -760,9 +740,6 @@ section > small:before,
 }
 .case .actions {
   justify-content: space-between;
-}
-.certs {
-  scroll-padding: 14px;
 }
 @media (max-width: 1080px) {
   nav.open {
