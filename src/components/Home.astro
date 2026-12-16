@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Gallery from "./Gallery.astro";
 import Device from "./Device.astro";
 import Guide from "./Guide.astro";
 import { github, linkedin, email, projects, pathFor } from "../data/projects";
@@ -21,8 +22,6 @@ import {
   Mail,
   Github,
   Linkedin,
-  Globe,
-  Database,
   X,
   Box,
   Send,
@@ -32,7 +31,7 @@ interface Props {
   en: boolean;
 }
 const { en } = Astro.props;
-const l = Number(en);
+
 const t = (es: string, eng: string) => (en ? eng : es);
 const nav = [
   ["top", t("Inicio", "Home")],
@@ -222,59 +221,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
           </select>
         </div>
       </div>
-      <div class="cards">
-        {projects.map((p, i) => (
-          <article data-tags={p.tags.join(",")} class="panel project">
-            <a href={i < 6 ? pathFor(p.slug, en) : p.url}>
-              <div class="cover">
-                {p.image ? (
-                  <img
-                    loading="lazy"
-                    width="720"
-                    height="405"
-                    src={p.preview ? p.preview + "-960.webp" : p.image}
-                    srcset={
-                      p.preview
-                        ? p.preview +
-                          "-480.webp 480w, " +
-                          p.preview +
-                          "-960.webp 960w"
-                        : undefined
-                    }
-                    sizes="(max-width:600px) 92vw, (max-width:1080px) 45vw, 380px"
-                    alt=""
-                  />
-                ) : i === 3 ? (
-                  <Globe aria-hidden="true" size={90} />
-                ) : (
-                  <Database aria-hidden="true" size={90} />
-                )}
-              </div>
-              <div class="pad">
-                <h3>{p.title}</h3>
-                <p>{p.summary[l]}</p>
-                <div class="row">
-                  {p.tags.map((tag) => (
-                    <span>{tech(tag)}</span>
-                  ))}
-                </div>
-                <div class="project-action">
-                  {i < 6
-                    ? t("Explorar proyecto", "Explore project")
-                    : p.url.includes("github.com")
-                      ? "GitHub"
-                      : t("Visitar sitio", "Visit site")}
-                  {i < 6 ? (
-                    <ArrowRight aria-hidden="true" size={17} />
-                  ) : (
-                    <ArrowUpRight aria-hidden="true" size={17} />
-                  )}
-                </div>
-              </div>
-            </a>
-          </article>
-        ))}
-      </div>
+      <Gallery en={en} />
       <div class="feedback">
         <p id="count" role="status"></p>
         <button id="resetFilters" hidden>

@@ -1,0 +1,244 @@
+---
+import {
+  Network,
+  Database,
+  Wallet,
+  Scissors,
+  CalendarDays,
+  Store,
+  PanelsTopLeft,
+  MessagesSquare,
+  CloudSun,
+} from "lucide-astro";
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const icons: Record<string, typeof Network> = {
+  omnysys: Network,
+  agentic_ai_sql: Database,
+  bot_finanzas: Wallet,
+  barberia_jacbo_m: Scissors,
+  plane_ar: CalendarDays,
+  "sistema-para-caracola": Store,
+  "gokywebs.net": PanelsTopLeft,
+  programacion: MessagesSquare,
+  "api-del-clima": CloudSun,
+};
+const Icon = icons[slug];
+const id = "glass-" + slug;
+---
+
+<svg
+  class="hologram"
+  data-kind={slug}
+  viewBox="0 0 200 180"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={id} x1="0" x2=".8" y1="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".76" />
+      <stop offset=".4" stop-color="currentColor" stop-opacity=".25" />
+      <stop offset="1" stop-color="#112347" stop-opacity=".88" />
+    </linearGradient>
+  </defs>
+  <g opacity=".34" stroke-width=".8">
+    <ellipse cx="100" cy="147" rx="72" ry="14" stroke-dasharray="4 6" />
+    <ellipse cx="100" cy="147" rx="58" ry="9" />
+    <path d="M3 104h14l15 15h10M195 73h-16l-13-13h-9M55 33V19h29" />
+  </g>
+  <g class="levitate" fill={"url(#" + id + ")"}>
+    {slug === "mssr" && (
+      <>
+        {[
+          [41, 52],
+          [161, 52],
+          [41, 128],
+          [161, 128],
+        ].map(([x, y]) => (
+          <g>
+            <path d={"M100 90L" + x + " " + y} stroke-width="3" class="beam" />
+            <g class="satellite" transform={"translate(" + x + " " + y + ")"}>
+              <path d="M0-13l14 7v13l-14 7-14-7V-6Z" />
+              <path d="M-14-6L0 1 14-6M0 1v13" stroke="#d5ffff" />
+            </g>
+          </g>
+        ))}
+        <path d="M100 45l41 22v46l-41 23-41-23V67Z" fill="#103352" />
+        <path
+          d="M100 45l41 22-41 24-41-24Z M59 67l41 24v45l-41-23Z M100 91l41-24v46l-41 23Z"
+          stroke-width="2"
+        />
+        <path d="M100 59l26 15v31l-26 15-26-15V74Z M74 74l26 16 26-16M100 90v30" />
+        {[
+          [41, 52],
+          [161, 52],
+          [41, 128],
+          [161, 128],
+        ].map(([x, y]) => (
+          <circle
+            cx="100"
+            cy="90"
+            r="3"
+            fill="#fff"
+            class="packet"
+            style={"--dx:" + (x - 100) + "px;--dy:" + (y - 90) + "px"}
+          />
+        ))}
+        <circle class="pulse" cx="100" cy="90" r="6" fill="white" />
+      </>
+    )}
+    {slug === "pulso-tucuman" && (
+      <>
+        {[24, 12, 0].map((y) => (
+          <path
+            transform={"translate(0 " + y + ")"}
+            d="M22 96l77-39 78 39-77 39Z"
+          />
+        ))}
+        <g transform="translate(99 77) scale(1 .77)">
+          <circle r="61" fill="#171637" />
+          <circle r="60" />
+          <circle r="42" fill="none" />
+          <circle r="22" fill="none" />
+          <path d="M-60 0H60M0-60V60" opacity=".5" />
+          <path
+            class="sweep"
+            d="M0 0L0-60A60 60 0 0 1 56-21Z"
+            fill="currentColor"
+            fill-opacity=".45"
+          />
+          <g fill="#fff" class="pulse">
+            <circle cx="30" cy="-25" r="4" />
+            <circle cx="-16" cy="12" r="3" />
+            <circle cx="-41" cy="-20" r="3" />
+          </g>
+        </g>
+      </>
+    )}
+    {slug === "project-ahorro-tuc" && (
+      <>
+        <g transform="skewY(-7) translate(0 12)">
+          <circle cx="80" cy="134" r="9" />
+          <circle cx="141" cy="134" r="9" />
+          <path d="M25 46h22l22 70h85" fill="none" stroke-width="5" />
+          <path
+            d="M51 59h119l-17 46H66Z M80 59l8 46M108 59v46M140 59l-7 46M59 82h102"
+            stroke-width="2"
+          />
+          <g class="coin">
+            <circle cx="111" cy="43" r="29" fill="#0a3140" />
+            <circle cx="111" cy="43" r="25" />
+            <path d="M102 54l18-22" stroke-width="3" />
+            <circle cx="101" cy="36" r="3" />
+            <circle cx="121" cy="50" r="3" />
+          </g>
+        </g>
+      </>
+    )}
+    {slug === "gods-eye-view" && (
+      <>
+        <circle cx="100" cy="86" r="60" fill="#102c63" />
+        <circle cx="100" cy="86" r="60" />
+        <g fill="none" opacity=".6">
+          <ellipse cx="100" cy="86" rx="26" ry="60" />
+          <ellipse cx="100" cy="86" rx="47" ry="60" />
+          <ellipse cx="100" cy="86" rx="60" ry="22" />
+          <path d="M49 55q48 22 102 0M49 117q48-22 102 0M100 26V146" />
+        </g>
+        <path
+          d="M55 53l16-14 20-4 13 7-12 12-8-1-4 12-14 5 7 13 9 3 6-5 17 11 10 3-6 13-8 6-9 16-6 5-1-17-10-11 2-14-14-10-10-17Z M128 44l18 9 8 17-9-5-4 9-9-5-6 12 15 8-3 12-9 12-9-12-6-14 6-13-7-5 7-8Z"
+          fill="currentColor"
+          stroke="none"
+        />
+        {[-26, 26].map((angle) => (
+          <g transform={"rotate(" + angle + " 100 86)"}>
+            <ellipse
+              cx="100"
+              cy="86"
+              rx="88"
+              ry="23"
+              fill="none"
+              stroke="#bdabff"
+            />
+            <circle class="orbiter" cx="13" cy="86" r="4" fill="white" />
+          </g>
+        ))}
+      </>
+    )}
+    {slug === "proyect-cv-ia" && (
+      <>
+        <g transform="skewY(-10) translate(0 14)">
+          <path d="M49 22h70l25 24v100H49Z" stroke-width="2.5" />
+          <path d="M119 22v25h25" />
+          <circle cx="76" cy="60" r="10" />
+          <path d="M61 86q15-29 30 0Z" />
+          <path
+            d="M101 64h27M101 76h17M65 100h57M65 113h45M65 126h28"
+            stroke-width="4"
+          />
+          <path class="scan" d="M38 42h116" stroke="#83faff" stroke-width="3" />
+        </g>
+        <circle cx="142" cy="116" r="25" stroke="#64ffff" fill="#103957" />
+        <path
+          class="check"
+          pathLength="1"
+          d="M130 116l8 8 16-18"
+          stroke="#68ffff"
+          stroke-width="5"
+          fill="none"
+        />
+      </>
+    )}
+    {slug === "remote-control-hub" && (
+      <>
+        <g transform="skewY(-8) translate(0 15)">
+          <rect x="25" y="38" rx="7" width="127" height="83" />
+          <path d="M25 106h127M86 121v14M64 135h44" stroke-width="3" />
+          <path class="pointer" d="M63 67l7 27 6-10 12-4Z" fill="white" />
+          <rect
+            x="127"
+            y="69"
+            width="47"
+            height="83"
+            rx="8"
+            fill="#102337"
+            stroke-width="3"
+          />
+          <rect x="132" y="77" width="37" height="62" rx="4" />
+          <path
+            class="pulse"
+            d="M105 66q14-16 28 0M110 73q9-11 18 0M115 80q4-5 8 0"
+            stroke-width="3"
+            fill="none"
+          />
+        </g>
+      </>
+    )}
+    {Icon && (
+      <g transform="translate(100 88)">
+        {[1, 0.85].map((r) => (
+          <path
+            transform={"scale(" + r + ")"}
+            d="M0-70l60 35v70L0 70l-60-35v-70Z"
+          />
+        ))}
+        <g transform="translate(-35 -35)">
+          <Icon size={70} stroke-width={1.4} color="white" />
+        </g>
+        <ellipse
+          class="beam"
+          rx="83"
+          ry="23"
+          transform="rotate(-20)"
+          fill="none"
+        />
+      </g>
+    )}
+  </g>
+</svg>

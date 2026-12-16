@@ -1,0 +1,144 @@
+---
+import { projects, featured, pathFor } from "../data/projects";
+import { stories } from "../data/gallery";
+import Hologram from "./Hologram.astro";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Play,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Image,
+  Orbit,
+} from "lucide-astro";
+import "../styles/gallery.css";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, eng: string) => (en ? eng : es);
+---
+
+<div class="cards">
+  {projects.map((p, i) => {
+    const story = stories[p.slug];
+    const internal = featured.includes(p);
+    const label = internal
+      ? t("Explorar proyecto", "Explore project")
+      : p.url.includes("github.com")
+        ? "GitHub"
+        : t("Visitar sitio", "Visit site");
+    const category = String(i + 1).padStart(2, "0") + " / " + story[en ? 2 : 1];
+    return (
+      <article
+        class="project"
+        style={"--tint:" + story[0]}
+        data-tags={p.tags.join(",")}
+        data-category={category}
+        data-steps={story[en ? 4 : 3]}
+        data-picture={p.preview ? p.preview + "-960.webp" : p.image}
+      >
+        <div class="foil">
+          <div class="face">
+            <svg
+              class="circuit"
+              viewBox="0 0 154 28"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M0 15h36l10 10h38l20-20h49M33 4h52l11 11h30" />
+              {[
+                [1, 15],
+                [33, 4],
+                [67, 25],
+                [126, 15],
+                [152, 5],
+              ].map(([cx, cy]) => (
+                <circle cx={cx} cy={cy} r="2" fill="currentColor" />
+              ))}
+            </svg>
+            <div class="description">
+              <small>{category}</small>
+              <h3>{p.title}</h3>
+              <p>{p.summary[Number(en)]}</p>
+            </div>
+            <div class="artwork">
+              <Hologram slug={p.slug} />
+            </div>
+            <div class="row">
+              {p.tags.map((tag) => (
+                <span>{en && tag === "IA" ? "AI" : tag}</span>
+              ))}
+            </div>
+            <div class="project-actions">
+              <a
+                href={internal ? pathFor(p.slug, en) : p.url}
+                aria-label={label + " · " + p.title}
+              >
+                {label}
+                {internal ? (
+                  <ArrowRight size={16} aria-hidden="true" />
+                ) : (
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                )}
+              </a>
+              <button
+                type="button"
+                class="preview-open"
+                aria-haspopup="dialog"
+                aria-label={t("Vista previa de ", "Preview ") + p.title}
+              >
+                <Play size={15} aria-hidden="true" />
+                {t("Vista previa", "Preview")}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <div>
+      <small id="viewer-category"></small>
+      <h2 id="viewer-title"></h2>
+    </div>
+    <button id="dismiss" autofocus aria-label={t("Cerrar", "Close")}>
+      <X aria-hidden="true" />
+    </button>
+  </div>
+  <div id="stage">
+    <div id="model"></div>
+    <img id="picture" alt="" hidden />
+  </div>
+  <div id="walkthrough">
+    <div class="row">
+      <small>{t("Recorrido ilustrado", "Illustrated walkthrough")}</small>
+      <button id="playback"></button>
+    </div>
+    <ol id="steps"></ol>
+  </div>
+  <div class="viewer-actions">
+    <button id="swap" class="btn">
+      <Image size={17} aria-hidden="true" />
+      <Orbit size={17} aria-hidden="true" />
+      <span></span>
+    </button>
+    <a id="visit" class="btn primary"></a>
+  </div>
+  <div class="browse">
+    <button
+      id="previous"
+      aria-label={t("Proyecto anterior", "Previous project")}
+    >
+      <ChevronLeft aria-hidden="true" />
+    </button>
+    <span id="position" aria-live="polite"></span>
+    <button id="next" aria-label={t("Proyecto siguiente", "Next project")}>
+      <ChevronRight aria-hidden="true" />
+    </button>
+  </div>
+</dialog>

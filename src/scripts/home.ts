@@ -1,3 +1,4 @@
+import { setupGallery } from "./gallery";
 const get = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const all = (s: string) =>
@@ -152,6 +153,7 @@ const query = get<HTMLInputElement>("query"),
   filter = get<HTMLSelectElement>("filter"),
   more = get("more");
 const cards = all(".project");
+setupGallery(cards, still, en);
 let expanded = false;
 function update() {
   const term = clean(query.value);
@@ -159,7 +161,14 @@ function update() {
   cards.forEach((card, i) => {
     card.hidden =
       !(term || filter.value || expanded || i < 6) ||
-      !clean(card.textContent || "").includes(term) ||
+      !clean(
+        [
+          card.dataset.category,
+          card.querySelector("h3")?.textContent,
+          card.querySelector("p")?.textContent,
+          card.querySelector(".row")?.textContent,
+        ].join(" "),
+      ).includes(term) ||
       (!!filter.value && !card.dataset.tags!.split(",").includes(filter.value));
     if (!card.hidden) count++;
   });
@@ -230,6 +239,7 @@ get("search").onclick = () => {
 get("close").onclick = () => palette.close();
 get("results").addEventListener("click", () => palette.close());
 document.addEventListener("keydown", (e) => {
+  if (get<HTMLDialogElement>("viewer").open) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     palette.open ? palette.close() : get("search").click();

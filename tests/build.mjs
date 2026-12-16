@@ -22,7 +22,17 @@ function verify(route, lang, visited = new Set()) {
     }
   }
   if (route === "/" || route === "/en/") {
-    assert.ok((html.match(/data-tags=/g) || []).length >= 15);
+    const cards = html.match(/data-tags=/g)?.length ?? 0;
+    assert.ok(cards >= 15);
+    const stories = [...html.matchAll(/data-steps="([^"]+)"/g)];
+    assert.equal(stories.length, cards);
+    for (const [, story] of stories)
+      assert.equal(story.split("|").filter(Boolean).length, 3);
+    assert.equal(html.match(/class="preview-open"/g)?.length, cards);
+    const illustrations = [...html.matchAll(/id="(glass-[^"]+)"/g)];
+    assert.equal(new Set(illustrations.map((m) => m[1])).size, cards);
+    for (const [, path] of html.matchAll(/data-picture="(\/[^"]+)"/g))
+      assert.ok(existsSync(join("dist", path)), path);
     assert.ok((html.match(/data-provider=/g) || []).length >= 15);
   }
 }
