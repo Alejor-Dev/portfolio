@@ -12,8 +12,6 @@ import {
   Trash2,
   MapPin,
   Activity,
-  Users,
-  BookMarked,
   Pause,
   Play,
 } from "lucide-astro";
@@ -107,18 +105,6 @@ const panels = [
         </div>
       </div>
       <div id="gh-data">
-        <div class="numbers">
-          <div>
-            <BookMarked aria-hidden="true" size={16} />
-            <strong id="repo-count">—</strong>
-            <span>{t("Repos públicos", "Public repos")}</span>
-          </div>
-          <div>
-            <Users aria-hidden="true" size={16} />
-            <strong id="follower-count">—</strong>
-            <span>{t("Seguidores", "Followers")}</span>
-          </div>
-        </div>
         <a class="gh-event" href={github + "?tab=overview"}>
           <Activity size={16} aria-hidden="true" />
           <span id="activity">

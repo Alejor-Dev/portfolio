@@ -171,6 +171,7 @@ const tools = groups.flatMap(([group, color, list], i) =>
         {tools.map(({ tag, label, i, color, logo, Icon, matches }, idx) => (
           <button
             data-tool={tag}
+            aria-label={label}
             data-kind={i}
             style={"--ink:" + color}
             aria-pressed={idx === 0 ? "true" : "false"}

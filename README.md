@@ -13,7 +13,7 @@ La sección Tecnologías permite explorar 50 herramientas por especialidad en cu
 - Los primeros seis elementos de `src/data/projects.ts` generan páginas individuales en ambos idiomas.
 - Las credenciales se editan en `src/data/certificates.ts`. Cada título y descripción incluye español e inglés, en ese orden. Si el enlace es `null`, se ofrece solicitar la credencial por correo. El buscador admite ambos idiomas y se combina con los filtros de institución y acceso. Los PDF bilingües están en `public/`.
 - Ctrl o Cmd + K abre la búsqueda. La terminal acepta comandos predefinidos. La guía consulta el contenido local sin enviar preguntas a terceros.
-- El perfil y los eventos públicos de GitHub se consultan al acercarse a «Sobre mí». La caché dura 15 minutos por pestaña. El enlace sigue disponible si falla la API.
+- Los eventos públicos de GitHub se consultan al acercarse a «Sobre mí». La caché dura 15 minutos por pestaña. El enlace sigue disponible si falla la API.
 
 ## Netlify
 
@@ -41,4 +41,4 @@ El panel tiene tres pestañas. Usá las flechas, Inicio y Fin para cambiar de pe
 - `help` muestra los comandos públicos. `Tab` completa un prefijo único y muestra alternativas si hay varias. Otra pulsación permite salir del campo.
 - ↑ y ↓ recorren hasta 50 entradas en memoria. El historial se descarta al recargar. Los comandos se procesan en el navegador, sin ejecutar código del visitante.
 - `matrix` activa y desactiva la lluvia de caracteres. Con movimiento reducido, la salida inicial y el fondo se muestran estáticos.
-- `stats` consulta los datos públicos disponibles. El indicador muestra el evento de desarrollo más reciente que se encuentre entre los últimos 30 eventos públicos de la cuenta en sus propios repositorios. Si la API falla, se mantiene el enlace al perfil.
+- `stats` muestra solo la actividad reciente de GitHub. El indicador muestra el evento de desarrollo más reciente que se encuentre entre los últimos 30 eventos públicos de la cuenta en sus propios repositorios. Si la API falla, se mantiene el enlace al perfil.

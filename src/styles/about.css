@@ -122,32 +122,8 @@
 }
 #gh-data {
   width: 100%;
-}
-.numbers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-block: 1px solid var(--rule);
-  padding: 14px 0;
-  margin: 7px 0;
-}
-.numbers div + div {
-  border-left: 1px solid var(--rule);
-}
-.numbers svg {
-  display: inline-block;
-  margin-right: 8px;
-  vertical-align: middle;
-  color: var(--lilac);
-}
-.numbers strong {
-  font: 600 21px var(--title);
-  color: white;
-  vertical-align: middle;
-}
-.numbers span {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
+  border-top: 1px solid var(--rule);
+  padding-top: 4px;
 }
 .gh-event {
   font-size: 12px;
@@ -360,14 +336,6 @@
   #gh-data {
     grid-column: 1/-1;
   }
-  .numbers {
-    margin: 0;
-    padding: 9px 0;
-  }
-  .numbers span {
-    display: inline;
-    margin-left: 8px;
-  }
   .files button {
     flex: 1;
     padding: 0 6px;
@@ -405,10 +373,6 @@
   .handle {
     font-size: 11px;
     gap: 4px;
-  }
-  .numbers span {
-    display: block;
-    margin: 0;
   }
   .files button {
     min-width: 0;

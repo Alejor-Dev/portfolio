@@ -22,6 +22,7 @@ function verify(route, lang, visited = new Set()) {
     }
   }
   if (route === "/" || route === "/en/") {
+    assert.doesNotMatch(html, /repo-count|follower-count|Repos públicos|Public repos|Seguidores|Followers/i);
     for (const id of [
       "sobre_mi",
       "terminal",
@@ -44,6 +45,7 @@ function verify(route, lang, visited = new Set()) {
     }
     const tools = [...html.matchAll(/data-tool="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(tools.length, 50);
+    assert.equal(html.match(/data-tool="[^"]+" aria-label="[^"]+"/g)?.length, tools.length);
     assert.equal(new Set(tools).size, tools.length);
     assert.equal(html.match(/data-info[ >]/g)?.length, tools.length);
     assert.equal(html.match(/data-specialty[ >]/g)?.length, 7);

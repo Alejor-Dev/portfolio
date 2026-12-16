@@ -40,7 +40,7 @@ export function setupStack(openGallery: (tag: string) => void) {
     related.replaceChildren(
       ...neighbors.map((t) => {
         const b = document.createElement("button");
-        b.textContent = t.textContent;
+        b.textContent = t.getAttribute("aria-label");
         b.onclick = () => {
           select(t);
           t.focus({ preventScroll: true });

@@ -436,7 +436,7 @@ const sources = [
     keys:
       "skills technologies tecnologias " +
       all("[data-tool]")
-        .map((el) => el.textContent)
+        .map((el) => el.getAttribute("aria-label"))
         .join(" "),
     href: "#tecnologias",
   },
