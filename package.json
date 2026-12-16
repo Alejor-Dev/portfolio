@@ -1,7 +1,7 @@
 {
   "name": "alejor-portfolio",
   "type": "module",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "scripts": {
     "test": "astro check && astro build && node tests/build.mjs",
     "dev": "astro dev",
@@ -20,6 +20,7 @@
     "lucide-astro": "^0.556.0",
     "sharp": "0.33.4",
     "shiki": "^1.10.3",
+    "simple-icons": "^16.41.0",
     "tailwindcss": "^3.4.7",
     "three": "^0.187.0",
     "typescript": "^5.5.3"

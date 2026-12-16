@@ -1,3 +1,4 @@
+import { setupStack } from "./stack";
 import { setupStudio } from "./studio";
 import { setupGallery } from "./gallery";
 const get = <T extends HTMLElement = HTMLElement>(id: string) =>
@@ -203,16 +204,13 @@ more.onclick = () => {
   update();
   if (!expanded) get("proyectos").scrollIntoView();
 };
-all("[data-tech]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      query.value = "";
-      filter.value = b.dataset.tech!;
-      update();
-      get("proyectos").scrollIntoView();
-      filter.focus({ preventScroll: true });
-    }),
-);
+setupStack((tag) => {
+  query.value = "";
+  filter.value = tag;
+  update();
+  get("proyectos").scrollIntoView();
+  filter.focus({ preventScroll: true });
+});
 update();
 const provider = get<HTMLSelectElement>("provider");
 provider.onchange = () =>
@@ -375,13 +373,13 @@ const sources = [
   },
   {
     title: "Stack",
-    text: all(".skills h3")
-      .map((el) => el.innerText)
+    text: all("[data-specialty]")
+      .map((el) => el.textContent)
       .join(" · "),
     keys:
       "skills technologies tecnologias " +
-      all(".skills .row>*")
-        .map((el) => el.innerText)
+      all("[data-tool]")
+        .map((el) => el.textContent)
         .join(" "),
     href: "#tecnologias",
   },

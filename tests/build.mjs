@@ -42,6 +42,12 @@ function verify(route, lang, visited = new Set()) {
       assert.ok(html.includes('aria-controls="page-' + i + '"'));
       assert.ok(html.includes('aria-labelledby="file-' + i + '"'));
     }
+    const tools = [...html.matchAll(/data-tool="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(tools.length, 50);
+    assert.equal(new Set(tools).size, tools.length);
+    assert.equal(html.match(/data-info[ >]/g)?.length, tools.length);
+    assert.equal(html.match(/data-specialty[ >]/g)?.length, 7);
+    assert.ok(html.includes('id="st-map"'));
     const cards = html.match(/data-tags=/g)?.length ?? 0;
     assert.ok(cards >= 15);
     const stories = [...html.matchAll(/data-steps="([^"]+)"/g)];

@@ -1,4 +1,4 @@
-# Alejor-Dev · Portfolio 2.4
+# Alejor-Dev · Portfolio 2.5
 
 La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez-alejo-portfolio.netlify.app/). El sitio estático usa Astro, TypeScript y fuentes locales. La portada carga una laptop de Three.js con editor animado y partículas. Conserva la ilustración SVG si falta WebGL o se solicita movimiento reducido o ahorro de datos. El laboratorio comparte Three.js y carga su simulación bajo demanda.
 
@@ -7,6 +7,8 @@ La rama `portfolio-v2` contiene el rediseño de [mi portfolio](https://rodriguez
 Con Node.js 22 o 24, ejecutá `npm ci` y luego `npm run dev`. Las rutas de inicio son `/` y `/en/`. Ejecutá `npm test` para revisar tipos, compilar y validar las páginas y sus recursos locales. Usá `npm run preview` para revisar la compilación.
 
 ## Contenido
+
+La sección Tecnologías permite explorar 50 herramientas por especialidad en cuadrícula o mapa. El mapa muestra hasta seis herramientas del filtro actual que comparten proyectos según las etiquetas de `src/data/projects.ts`. Cuando no hay coincidencias, conecta herramientas de la misma especialidad. Los iconos de Simple Icons se generan durante la compilación.
 
 - Los primeros seis elementos de `src/data/projects.ts` generan páginas individuales en ambos idiomas.
 - Las credenciales se editan en `src/data/certificates.ts`. Los PDF bilingües están en `public/`.

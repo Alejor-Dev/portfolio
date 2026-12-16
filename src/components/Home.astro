@@ -1,4 +1,5 @@
 ---
+import Technologies from "./Technologies.astro";
 import Layout from "../layouts/Layout.astro";
 import About from "./About.astro";
 import Gallery from "./Gallery.astro";
@@ -47,41 +48,6 @@ const description = t(
   "I build web apps and APIs in Tucumán, Argentina. I integrate AI to automate everyday tasks.",
 );
 const cv = en ? "/Alejo-Rodriguez-EN.pdf" : "/Alejo-Rodriguez-ES.pdf";
-const skills = [
-  [
-    "Frontend",
-    "React",
-    "Astro",
-    "TypeScript",
-    "Tailwind",
-    "HTML",
-    "CSS",
-    "Bootstrap",
-  ],
-  [
-    "Backend",
-    "Node.js",
-    "Express",
-    "JavaScript",
-    "Python",
-    "PHP",
-    "C#",
-    "WebSockets",
-  ],
-  ["Data & AI", "SQL", "PostgreSQL", "SQLite", "MySQL", "MongoDB", "MCP", "IA"],
-  [
-    "Mobile & Tools",
-    "Android",
-    "Kotlin",
-    "Rust",
-    "PowerShell",
-    "Git",
-    "Figma",
-    "Netlify",
-    "Vercel",
-    "Notion",
-  ],
-];
 const contact = t("Contacto", "Contact");
 const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
 ---
@@ -222,26 +188,7 @@ const tech = (tag: string) => (tag === "IA" && en ? "AI" : tag);
     </section>
     <About en={en} />
     <Guide en={en} />
-    <section id="tecnologias">
-      <small>03 / STACK</small>
-      <h2>{t("Tecnologías", "Technologies")}</h2>
-      <div class="skills">
-        {skills.map(([name, ...tags]) => (
-          <div class="panel pad">
-            <h3>{name}</h3>
-            <div class="row">
-              {tags.map((tag) =>
-                projects.some((p) => p.tags.includes(tag)) ? (
-                  <button data-tech={tag}>{tech(tag)} ↗</button>
-                ) : (
-                  <span>{tag}</span>
-                ),
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+    <Technologies en={en} />
     <section id="certificados">
       <small>04 / BACKGROUND</small>
       <h2>{t("Formación y certificados", "Education & certificates")}</h2>

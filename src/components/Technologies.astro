@@ -1,0 +1,244 @@
+---
+import "../styles/stack.css";
+import * as icons from "simple-icons";
+import {
+  LayoutGrid,
+  Orbit,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+  Database,
+  Terminal,
+  ShieldCheck,
+  Cable,
+  Workflow,
+  BrainCircuit,
+  Bot,
+  CodeXml,
+} from "lucide-astro";
+import { projects, featured, pathFor } from "../data/projects";
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+const t = (es: string, eng: string) => (en ? eng : es);
+const groups = [
+  [
+    t("Lenguajes", "Languages"),
+    "#ffd477",
+    "JavaScript TypeScript Python PHP C# Kotlin Rust PowerShell",
+  ],
+  [
+    "Frontend",
+    "#64e5ff",
+    "React Next.js Astro HTML CSS Tailwind Bootstrap Framer_Motion",
+  ],
+  [
+    "Backend",
+    "#89edbc",
+    "Node.js Express NestJS Auth.js Zod Brython Vite Vitest WebSockets",
+  ],
+  [
+    t("Datos", "Data"),
+    "#ab9aff",
+    "SQL MySQL PostgreSQL MongoDB SQLite Prisma Supabase Room",
+  ],
+  [
+    t("IA y automatización", "AI & automation"),
+    "#ff8fce",
+    "IA Agentes_de_IA Automatización MCP Anthropic_API",
+  ],
+  [
+    t("Desarrollo", "Development"),
+    "#7aadff",
+    "Git GitHub GitHub_Actions Gradle Turborepo Android",
+  ],
+  [
+    t("Plataformas y diseño", "Platforms & design"),
+    "#ff9e81",
+    "Netlify Vercel Cloudflare_Tunnel Mercado_Pago Figma Notion",
+  ],
+];
+const aliases: Record<string, string> = {
+  HTML: "Html5",
+  Tailwind: "Tailwindcss",
+  "Framer Motion": "Framer",
+  "Cloudflare Tunnel": "Cloudflare",
+  "Anthropic API": "Anthropic",
+  MCP: "Modelcontextprotocol",
+  Brython: "Python",
+};
+const custom: Record<string, typeof Database> = {
+  SQL: Database,
+  Room: Database,
+  PowerShell: Terminal,
+  "Auth.js": ShieldCheck,
+  WebSockets: Cable,
+  IA: BrainCircuit,
+  "Agentes de IA": Bot,
+  Automatización: Workflow,
+};
+const names: Record<string, string> = {
+  IA: t("IA", "AI"),
+  "Agentes de IA": t("Agentes de IA", "AI agents"),
+  Automatización: t("Automatización", "Automation"),
+  HTML: "HTML5",
+  CSS: "CSS3",
+  Tailwind: "Tailwind CSS",
+};
+const tools = groups.flatMap(([group, color, list], i) =>
+  list.split(" ").map((raw) => {
+    const tag = raw.replaceAll("_", " ");
+    const slug =
+      aliases[tag] ??
+      tag[0] +
+        tag.slice(1).toLowerCase().replace(".", "dot").replaceAll(" ", "");
+    const logo = icons[("si" + slug) as keyof typeof icons];
+    return {
+      tag,
+      group,
+      color,
+      i,
+      logo,
+      label: names[tag] ?? tag,
+      Icon: custom[tag] ?? CodeXml,
+      matches: projects.filter((p) => p.tags.includes(tag)),
+    };
+  }),
+);
+---
+
+<section id="tecnologias">
+  <small>03 / STACK</small>
+  <div class="st-head">
+    <h2>{t("Tecnologías", "Technologies")}</h2>
+    <div class="st-modes" role="group" aria-label={t("Vista", "View")}>
+      <button aria-pressed="true" id="st-grid">
+        <LayoutGrid size={16} />
+        {t("Cuadrícula", "Grid")}
+      </button>
+      <button aria-pressed="false" id="st-map">
+        <Orbit size={17} />
+        {t("Mapa", "Map")}
+      </button>
+    </div>
+  </div>
+  <div
+    class="st-filters"
+    role="group"
+    aria-label={t("Especialidad", "Specialty")}
+  >
+    <button data-group="-1" aria-pressed="true">
+      {t("Todas", "All")}
+    </button>
+    {groups.map(([group, color], i) => (
+      <button
+        data-group={i}
+        data-specialty
+        style={"--ink:" + color}
+        aria-pressed="false"
+      >
+        {group}
+      </button>
+    ))}
+  </div>
+  <div class="st-body">
+    <div class="st-browser">
+      <div class="st-stage">
+        <svg
+          class="st-lines"
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          {[
+            [28, 16],
+            [72, 16],
+            [84, 50],
+            [72, 84],
+            [28, 84],
+            [16, 50],
+          ].map(([x, y]) => (
+            <line
+              x1="50"
+              y1="50"
+              x2={x}
+              y2={y}
+              vector-effect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        {tools.map(({ tag, label, i, color, logo, Icon, matches }, idx) => (
+          <button
+            data-tool={tag}
+            data-kind={i}
+            style={"--ink:" + color}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            hidden={idx >= 12}
+            data-projects={matches.map((p) => p.slug).join(" ")}
+          >
+            <span class="st-icon" aria-hidden="true">
+              {tag === "C#" ? (
+                <strong>C#</strong>
+              ) : logo ? (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d={logo.path} />
+                </svg>
+              ) : (
+                <Icon />
+              )}
+            </span>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div class="st-foot">
+        <button aria-label={t("Anterior", "Previous")} id="st-prev">
+          <ChevronLeft size={18} />
+        </button>
+        <span role="status" id="st-count"></span>
+        <button aria-label={t("Siguiente", "Next")} id="st-next">
+          <ChevronRight size={18} />
+        </button>
+      </div>
+    </div>
+    <div class="st-info panel" aria-live="polite">
+      {tools.map(({ tag, label, color, group, matches }, idx) => (
+        <div data-info style={"--ink:" + color} hidden={idx !== 0}>
+          <small>{group}</small>
+          <h3>{label}</h3>
+          {matches.length > 0 ? (
+            <>
+              <h4>
+                {t("Proyectos", "Projects")} · {matches.length}
+              </h4>
+              {matches.slice(0, 3).map((p) => (
+                <a href={featured.includes(p) ? pathFor(p.slug, en) : p.url}>
+                  {p.title}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
+              <button class="btn" data-tech={tag}>
+                {t("Ver en la galería", "View in gallery")}{" "}
+                <ArrowUpRight size={16} />
+              </button>
+            </>
+          ) : (
+            <p>
+              {t(
+                "Todavía no hay proyectos con esta etiqueta en la galería.",
+                "No projects in the gallery have this tag yet.",
+              )}
+            </p>
+          )}
+        </div>
+      ))}
+      <h4
+        id="st-relation"
+        data-project={t("En los mismos proyectos", "In the same projects")}
+        data-group-label={t("Misma especialidad", "Same specialty")}
+      ></h4>
+      <div class="st-related"></div>
+    </div>
+  </div>
+</section>
