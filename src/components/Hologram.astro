@@ -141,35 +141,27 @@ const id = "glass-" + slug;
         </g>
       </>
     )}
-    {slug === "gods-eye-view" && (
-      <>
-        <circle cx="100" cy="86" r="60" fill="#102c63" />
-        <circle cx="100" cy="86" r="60" />
-        <g fill="none" opacity=".6">
-          <ellipse cx="100" cy="86" rx="26" ry="60" />
-          <ellipse cx="100" cy="86" rx="47" ry="60" />
-          <ellipse cx="100" cy="86" rx="60" ry="22" />
-          <path d="M49 55q48 22 102 0M49 117q48-22 102 0M100 26V146" />
+    {slug === "codest" && (
+      <g transform="translate(0 9) skewY(-6)">
+        <rect x="32" y="39" width="141" height="106" rx="10" opacity=".5" />
+        <rect x="24" y="30" width="142" height="106" rx="10" fill="#151930" stroke-width="2.5" />
+        <path d="M24 52h142M58 52v84" opacity=".65" />
+        <g fill="currentColor" stroke="none">
+          {[36, 46, 56].map((x) => <circle cx={x} cy="41" r="2.8" />)}
         </g>
-        <path
-          d="M55 53l16-14 20-4 13 7-12 12-8-1-4 12-14 5 7 13 9 3 6-5 17 11 10 3-6 13-8 6-9 16-6 5-1-17-10-11 2-14-14-10-10-17Z M128 44l18 9 8 17-9-5-4 9-9-5-6 12 15 8-3 12-9 12-9-12-6-14 6-13-7-5 7-8Z"
-          fill="currentColor"
-          stroke="none"
-        />
-        {[-26, 26].map((angle) => (
-          <g transform={"rotate(" + angle + " 100 86)"}>
-            <ellipse
-              cx="100"
-              cy="86"
-              rx="88"
-              ry="23"
-              fill="none"
-              stroke="#bdabff"
-            />
-            <circle class="orbiter" cx="13" cy="86" r="4" fill="white" />
-          </g>
-        ))}
-      </>
+        <path d="M34 65h6l3 3h7v12H34Z" stroke="#ffd8ac" />
+        <path d="M36 89h11M36 98h8M36 107h11" opacity=".55" stroke-width="3" />
+        <g fill="none" stroke-width="4">
+          <path d="M70 66h14m7 0h27M70 115h10" />
+          <path d="M82 80h23M82 94h14" stroke="#78f6ff" />
+          <path d="M113 80h23M104 94h18" stroke="#be9aff" />
+          <path class="code-caret" d="M143 75v10M129 89v10" stroke="white" stroke-width="2.5" />
+        </g>
+        <g transform="translate(142 127)">
+          <rect x="-31" y="-18" width="62" height="36" rx="9" fill="#30223a" stroke-width="2" />
+          <path d="M-13-7l-8 7 8 7M4-11l-8 22M13-7l8 7-8 7" fill="none" stroke-width="3.5" />
+        </g>
+      </g>
     )}
     {slug === "job-radar" && (
       <g transform="translate(98 83)">

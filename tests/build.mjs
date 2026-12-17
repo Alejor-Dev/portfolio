@@ -8,6 +8,11 @@ function verify(route, lang, visited = new Set()) {
   const html = readFileSync(join("dist", route, "index.html"), "utf8");
   assert.ok(html.includes('lang="' + lang + '"'), route);
   assert.doesNotMatch(html, /proyect-cv-ia|project-cv\.ia|cv-perfecto/i);
+  assert.doesNotMatch(html, /gods-eye-view|God.s Eye View/i);
+  if (route.endsWith("/codest/")) {
+    assert.ok(html.includes('href="https://github.com/Alejor-Dev/CodeST"'));
+    assert.ok(html.includes("Tree-sitter"));
+  }
   if (route.endsWith("/job-radar/")) {
     assert.ok(html.includes('href="https://github.com/Alejor-Dev/job-radar"'));
     assert.ok(html.includes("/previews/job-radar-960.webp"));
@@ -59,6 +64,10 @@ function verify(route, lang, visited = new Set()) {
     assert.equal(html.match(/data-info[ >]/g)?.length, tools.length);
     assert.equal(html.match(/data-specialty[ >]/g)?.length, 7);
     assert.ok(html.includes('id="st-map"'));
+    const fourth = [...html.matchAll(/data-tags="([^"]+)"/g)][3];
+    assert.ok(fourth[1].split(",").includes("Rust"));
+    assert.match(html, /data-category="04 \/ (Editor de código|Code editor)"[^>]*>[\s\S]*?<h3>CodeST<\/h3>/);
+    assert.ok(html.includes(lang === "en" ? 'href="/en/projects/codest/"' : 'href="/proyectos/codest/"'));
     const cards = html.match(/data-tags=/g)?.length ?? 0;
     assert.ok(cards >= 15);
     const stories = [...html.matchAll(/data-steps="([^"]+)"/g)];

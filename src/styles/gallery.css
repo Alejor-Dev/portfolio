@@ -500,11 +500,6 @@ html:has(#viewer[open]) {
 #viewer #stage[data-phase="2"] .levitate {
   filter: drop-shadow(0 0 5px var(--tint));
 }
-.orbiter {
-  offset-path: ellipse(88px 23px at 100px 86px);
-  offset-anchor: center;
-  offset-rotate: 0deg;
-}
 @keyframes transfer {
   0% {
     transform: translate(0, 0);
@@ -519,9 +514,9 @@ html:has(#viewer[open]) {
     opacity: 0;
   }
 }
-@keyframes orbit-path {
-  to {
-    offset-distance: 100%;
+@keyframes code-caret {
+  50% {
+    opacity: 0.15;
   }
 }
 @keyframes drop-coin {
@@ -564,8 +559,8 @@ html:has(#viewer[open]) {
 :is(.project:hover, .project:focus-within, #viewer[open]) .packet {
   animation: transfer 1.8s ease-in-out infinite;
 }
-:is(.project:hover, .project:focus-within, #viewer[open]) .orbiter {
-  animation: orbit-path 5s linear infinite;
+:is(.project:hover, .project:focus-within, #viewer[open]) .code-caret {
+  animation: code-caret 1.2s steps(1) infinite;
 }
 :is(.project:hover, .project:focus-within, #viewer[open]) .coin {
   animation: drop-coin 3s ease-in-out infinite;

@@ -16,3 +16,13 @@
   from = "/en/projects/proyect-cv-ia/"
   to = "/en/projects/job-radar/"
   status = 301
+
+[[redirects]]
+  from = "/proyectos/gods-eye-view/"
+  to = "/proyectos/codest/"
+  status = 301
+
+[[redirects]]
+  from = "/en/projects/gods-eye-view/"
+  to = "/en/projects/codest/"
+  status = 301

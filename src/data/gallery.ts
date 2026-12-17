@@ -22,12 +22,12 @@ export const stories: Record<string, [string, string, string, string, string]> =
       "Armar la lista|Comparar sucursales|Distribuir la compra",
       "Make a list|Compare stores|Split the shopping cart",
     ],
-    "gods-eye-view": [
-      "#69adff",
-      "Geodatos",
-      "Geodata",
-      "Explorar el globo|Activar una capa|Consultar señales públicas",
-      "Explore the globe|Enable a layer|Inspect public signals",
+    codest: [
+      "#ffac78",
+      "Editor de código",
+      "Code editor",
+      "Abrir una carpeta|Dividir la vista|Editar con varios cursores",
+      "Open a folder|Split the view|Edit with multiple cursors",
     ],
     "job-radar": [
       "#61f5c8",
